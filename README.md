@@ -18,6 +18,13 @@ Live: **https://Lanren152.github.io/fangzhongshu/** (GitHub Pages, auto-deployed
 
 ![Light theme](assets/screenshots/hero-light.jpg)
 
+| | |
+|---|---|
+| ![Technique library](assets/screenshots/techniques.jpg) | ![Six-step foreplay route, two-up rows](assets/screenshots/foreplay-steps.jpg) |
+| ![Three pitfalls, three-up cards](assets/screenshots/foreplay-warn.jpg) | ![Breathing rhythm widget](assets/screenshots/health-breath.jpg) |
+| ![Materia medica](assets/screenshots/herb.jpg) | ![Classical quotations, aligned two-column grid](assets/screenshots/references-texts.jpg) |
+| ![FAQ cards opening the shared modal](assets/screenshots/faq.jpg) | |
+
 ## What's inside
 
 Six sections, 59 techniques, 134 cards:
@@ -98,7 +105,7 @@ Priority areas:
 |---|---|
 | Source code (`build.js`, `src/js/`, `src/css/`) | [MIT](LICENSE) |
 | Text content, translations, editorial writing, design | [CC BY-SA 4.0](LICENSE-CONTENT) |
-| Classical artwork in `assets/img/art/` | Public domain (Wellcome Collection, Wikimedia Commons, 《植物名实图考》) — attribution notes in the app |
+| Classical artwork in `assets/img/art/` | Public domain (Wellcome Collection, Wikimedia Commons, 《植物名实图考》); plus five original line drawings, CC BY-SA 4.0 — per-item credits inside the app (“素材出处与许可”) |
 | Pose silhouette images | **Not included.** The source image library carries no license; the app degrades gracefully to text-only. See [assets/img/poses/README.md](assets/img/poses/README.md) |
 
 ## How this was built

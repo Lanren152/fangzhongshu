@@ -18,6 +18,13 @@
 
 ![浅色主题](assets/screenshots/hero-light.jpg)
 
+| | |
+|---|---|
+| ![技法库](assets/screenshots/techniques.jpg) | ![前戏六步，两列排布](assets/screenshots/foreplay-steps.jpg) |
+| ![三个坑，三列卡片](assets/screenshots/foreplay-warn.jpg) | ![呼吸节律](assets/screenshots/health-breath.jpg) |
+| ![药石辅义](assets/screenshots/herb.jpg) | ![古文引文，双列对齐](assets/screenshots/references-texts.jpg) |
+| ![常见问题，双列卡片进统一模态框](assets/screenshots/faq.jpg) | |
+
 ## 内容
 
 六页、59 条技法、134 张卡片：
@@ -70,7 +77,7 @@ npm run build        # 生成 dist/index.html（单文件）
 |---|---|
 | 源代码 | [MIT](LICENSE) |
 | 文本内容、翻译、编辑写作、设计 | [CC BY-SA 4.0](LICENSE-CONTENT) |
-| `assets/img/art/` 的古画 | 公有领域（Wellcome Collection、Wikimedia Commons、《植物名实图考》） |
+| `assets/img/art/` 的古画 | 公有领域（Wellcome Collection、Wikimedia Commons、《植物名实图考》）；另含 5 幅本项目原创白描（CC BY-SA 4.0）——逐项署名见应用内「素材出处与许可」 |
 | 体位剪影 | **不随仓库分发**。源图库无许可证，应用自动降级为纯文本。见 [assets/img/poses/README.md](assets/img/poses/README.md) |
 
 ## 构建方式说明
