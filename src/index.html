@@ -85,32 +85,50 @@
     </button>
   </div>
 
-  <h3 class="og-subhead">四步阅读路线</h3>
   <div class="og-route">
-    <article class="og-step" id="overview-ch1">
-      <div class="og-step-top"><span class="og-step-num">01</span><span class="card-tag tag-source">Ch1 · 明理</span></div>
-      <h4>先定宗旨：不违四时与阴阳</h4>
-      <p>汉唐医籍把房室视为顺应四时的日常养生——既不放纵耗损，亦反对强行抑郁闭塞。</p>
-      <button type="button" class="btn-mini og-step-btn" onclick="showPage('references', true)">看文献源流 →</button>
-    </article>
-    <article class="og-step" id="overview-ch2">
-      <div class="og-step-top"><span class="og-step-num">02</span><span class="card-tag tag-type">Ch2 / Ch5 · 观象</span></div>
-      <h4>先读信号，再行进入</h4>
-      <p>男方四至、女方九气全备方合；配合气氛营造、经络爱抚与五徵「徐徐」节律。</p>
-      <button type="button" class="btn-mini og-step-btn" onclick="showPage('readher', true)">进入前戏·信号 →</button>
-    </article>
-    <article class="og-step" id="overview-ch3">
-      <div class="og-step-top"><span class="og-step-num">03</span><span class="card-tag tag-attr">Ch3 / Ch6–11 · 御术</span></div>
-      <h4>按体力、深度与体感选式</h4>
-      <p>同一体位背后对应不同的刺激区与体力消耗，可用「并排对比」一次校核三式要领。</p>
-      <button type="button" class="btn-mini og-step-btn" onclick="showPage('techniques', true)">检索技法库 →</button>
-    </article>
-    <article class="og-step" id="overview-ch4">
-      <div class="og-step-top"><span class="og-step-num">04</span><span class="card-tag tag-era">Ch4 / Ch12–13 · 培本</span></div>
-      <h4>五衰预警、丹田呼吸与药石</h4>
-      <p>日练腹式呼吸与导引吐纳，认清古方适应证与现代药物绝对禁忌。</p>
-      <button type="button" class="btn-mini og-step-btn" onclick="showPage('health', true)">看养生处方 →</button>
-    </article>
+    <div class="og-route-intro">
+      <div class="og-route-kicker">四步阅读路线</div>
+      <h4>先立框架，再入细目</h4>
+      <p>四步各对一卷：宗旨立而后观象，观象明而后选式，选式定而后培本。初读按序，回看可直取。</p>
+    </div>
+    <ol class="og-steps">
+      <li class="og-step" id="overview-ch1">
+        <span class="og-step-num" aria-hidden="true">一</span>
+        <div class="og-step-body">
+          <div class="og-step-stage">明理</div>
+          <h4>先定宗旨：不违四时与阴阳</h4>
+          <p>汉唐医籍把房室视为顺应四时的日常养生——既不放纵耗损，亦反对强行抑郁闭塞。</p>
+          <button type="button" class="btn-mini og-step-btn" onclick="showPage('references', true)">看文献源流 →</button>
+        </div>
+      </li>
+      <li class="og-step" id="overview-ch2">
+        <span class="og-step-num" aria-hidden="true">二</span>
+        <div class="og-step-body">
+          <div class="og-step-stage">观象</div>
+          <h4>先读信号，再行进入</h4>
+          <p>男方四至、女方九气全备方合；配合气氛营造、经络爱抚与五徵「徐徐」节律。</p>
+          <button type="button" class="btn-mini og-step-btn" onclick="showPage('readher', true)">进入前戏·信号 →</button>
+        </div>
+      </li>
+      <li class="og-step" id="overview-ch3">
+        <span class="og-step-num" aria-hidden="true">三</span>
+        <div class="og-step-body">
+          <div class="og-step-stage">选式</div>
+          <h4>按体力、深度与体感选式</h4>
+          <p>同一体位背后对应不同的刺激区与体力消耗，可用「并排对比」一次校核三式要领。</p>
+          <button type="button" class="btn-mini og-step-btn" onclick="showPage('techniques', true)">检索技法库 →</button>
+        </div>
+      </li>
+      <li class="og-step" id="overview-ch4">
+        <span class="og-step-num" aria-hidden="true">四</span>
+        <div class="og-step-body">
+          <div class="og-step-stage">培本</div>
+          <h4>五衰预警、丹田呼吸与药石</h4>
+          <p>日练腹式呼吸与导引吐纳，认清古方适应证与现代药物绝对禁忌。</p>
+          <button type="button" class="btn-mini og-step-btn" onclick="showPage('health', true)">看养生处方 →</button>
+        </div>
+      </li>
+    </ol>
   </div>
 
   <div class="og-lineage" aria-label="核心文献年代谱系">
@@ -131,6 +149,14 @@
 <div id="page-techniques" class="page">
 <h2>技法库</h2>
 <p class="section-desc">九法、八益、三十法、现代体位——可筛选、可展开详情、可并排对比。选中3个体位后点击底栏「对比」查看并排操作要领。</p>
+
+<section class="tech-starter" aria-label="常用入门精选">
+  <div class="tech-starter-head">
+    <span class="ts-title">常用入门精选</span>
+    <span class="ts-hint">六式打底，先熟后广</span>
+  </div>
+  <div class="tech-starter-track" id="tech-starter-track"></div>
+</section>
 
 <div class="tech-toolbar">
 <div class="filter-bar" role="tablist" aria-label="体位筛选">
@@ -191,7 +217,7 @@
 <h3 data-cat="atmosphere">一、气氛：看不见的前戏</h3>
 <p class="section-intro" data-cat="atmosphere">女性的性唤起依赖视觉、听觉、触觉的现实刺激，靠想象远远不够。男人的欲望在脑内自给自足，女人的欲望靠环境喂养。气氛不是加分项，是决定性能不能进入状态的前提条件。</p>
 
-<div class="card-grid cols2">
+<div class="card-grid read-flow lead-flow" data-cat="atmosphere">
 
   <div class="card" data-cat="atmosphere" onclick="openCardModal(this)">
     <div class="card-tag tag-type">气氛·视觉</div>
@@ -244,7 +270,7 @@
 <h3 data-cat="kiss">二、接吻：被中国人丢了的手艺</h3>
 <p class="section-intro" data-cat="kiss">吻是最纯洁的性，又是最性感的情。但中国古典文学里，吻空了几千年——《红楼梦》太精神化不会接吻，《金瓶梅》只有赤裸肉欲也没有吻。法国谚云"女要精于烹调和床第工夫"，正与"食色性也"道理相通。</p>
 
-<div class="card-grid cols2">
+<div class="card-grid read-flow lead-flow" data-cat="kiss">
 
   <div class="card" data-cat="kiss" onclick="openCardModal(this)">
     <div class="card-tag tag-type">文化·历史</div>
@@ -294,7 +320,7 @@
 <h3 data-cat="caress">三、爱抚顺着经络走，比针灸还准</h3>
 <p class="section-intro" data-cat="caress">古人传下来的爱抚方法，按照针灸经络的路线设计，每一步刺激特定穴位和神经末梢。总原则：由上而下，由轻而重，由松而紧，由外而内，由温柔而至狂放。按经络系统专注地爱抚，对方的感应敏锐、快速而自然。</p>
 
-<div class="card-grid cols2">
+<div class="card-grid step-route" data-cat="caress">
 
   <div class="card" data-cat="caress" onclick="openCardModal(this)">
     <div class="card-tag tag-free">第一步</div>
@@ -379,7 +405,7 @@
 <!-- ========== 四、阴蒂刺激 ========== -->
 <h3 data-cat="clit">四、阴蒂刺激的细节</h3>
 
-<div class="card-grid cols2">
+<div class="card-grid read-flow flow-cols" data-cat="clit">
 
   <div class="card" data-cat="clit" onclick="openCardModal(this)">
     <div class="card-tag tag-type">手法</div>
@@ -414,7 +440,7 @@
 <!-- ========== 五、三个常见错误 ========== -->
 <h3 data-cat="caress">五、三个坑，踩一个就前功尽弃</h3>
 
-<div class="card-grid cols2">
+<div class="card-grid warn-list" data-cat="caress">
 
   <div class="card" data-cat="caress" onclick="openCardModal(this)">
     <div class="card-tag tag-free">错误一</div>
@@ -456,7 +482,7 @@
 <!-- ========== 六、初夜 ========== -->
 <h3 data-cat="caress">六、初夜：不必完美</h3>
 
-<div class="card-grid cols2">
+<div class="card-grid read-flow flow-cols" data-cat="caress">
 
   <div class="card" data-cat="caress" onclick="openCardModal(this)">
     <div class="card-tag tag-type">数据</div>
@@ -490,7 +516,7 @@
 <!-- ========== 七、把爱抚当成手艺 ========== -->
 <h3 data-cat="caress">七、把爱抚当成一门手艺来练</h3>
 
-<div class="card-grid cols2">
+<div class="card-grid read-flow flow-cols" data-cat="caress">
 
   <div class="card" data-cat="caress" onclick="openCardModal(this)">
     <div class="card-tag tag-attr">日常练习</div>
@@ -552,7 +578,7 @@
 
 <!-- 沟通心理 -->
 <h3>沟通与心理</h3>
-<div class="card-grid cols2">
+<div class="card-grid read-flow flow-cols">
   <div class="card" data-cat="psych" onclick="openCardModal(this)">
     <div class="card-tag tag-type">男人</div><div class="card-title">男人的五个性秘密</div><div class="card-body">被拒绝的挫败感不亚于当众挨耳光。轮流主动才是大多数男人的期待。硬了不等于想要。</div>
     <div class="expand-panel"><div class="prose">
@@ -604,9 +630,27 @@
 
 <!-- TAB 1: 日常练习 -->
 <div id="health-practice" class="health-section active">
+<div class="health-layout">
+<aside class="health-toc">
+  <nav aria-label="日常练习目录">
+    <div class="htoc-title">本页目录</div>
+    <a class="htoc-link" href="#hp-wushuai">精力五衰</a>
+    <a class="htoc-link" href="#hp-shidong">十动不泄</a>
+    <a class="htoc-link" href="#hp-breath">腹式呼吸</a>
+    <a class="htoc-link" href="#hp-bayi">八益处方</a>
+    <a class="htoc-link htoc-parent" href="#hp-advanced">进阶功法</a>
+    <a class="htoc-link htoc-sub" href="#sec-daoyin">导引法</a>
+    <a class="htoc-link htoc-sub" href="#sec-taixi">胎息法</a>
+    <a class="htoc-link htoc-sub" href="#sec-toe">脚趾运动</a>
+    <a class="htoc-link htoc-sub" href="#sec-cai">采阴补阳</a>
+    <a class="htoc-link htoc-sub" href="#sec-schedule">每日时间表</a>
+    <a class="htoc-link htoc-sub" href="#sec-five">五字总结</a>
+  </nav>
+</aside>
+<div class="health-body">
 
 <!-- 精力五衰 -->
-<h3>精力五衰</h3>
+<h3 id="hp-wushuai">精力五衰</h3>
 <div class="card-grid grid-five">
   <div class="card" onclick="openCardModal(this)"><div class="card-tag tag-free">第一衰</div><div class="card-title">精泄而出</div><div class="card-subtitle">精液不受控制流出</div><div class="card-body">肾气不固，封藏失职。精关松弛，稍有刺激就泄。病机在气伤。</div><div class="expand-panel"><div class="prose"><p>精液不由自主流出，控制不住。平时走路、上厕所、稍微一用力，精液就会自动溢出。这不是精满自溢，是气不够了，管不住精了。五衰是一根链条上逐渐滑落的五个节点。前三种是早期信号，出现任何一种就该认真对待，减少泄精频率，调整作息，必要时就医。</p><p>彭祖给出了统一治疗方案：「御而不施，不过百日，气力必致百倍。」继续交合但控制住不泄精，坚持不到一百天，精力就能恢复翻倍。</p></div></div></div>
   <div class="card" onclick="openCardModal(this)"><div class="card-tag tag-free">第二衰</div><div class="card-title">精清而少</div><div class="card-subtitle">精液稀薄如水</div><div class="card-body">脾虚则精微物质生成匮乏。输出量变少，浓度变稀，质量全面滑坡。病机在肉伤。</div><div class="expand-panel"><div class="prose"><p>正常的精液应该是灰白色、半透明、有一定黏稠度的。变得清稀如淘米水，说明底气亏损波及到了物质底子——精囊腺和前列腺的分泌功能下降，造精的速度跟不上。从第一衰的「管不住」恶化到「造不出」。</p><p>五衰链条：气伤（精泄而出）→ 肉伤（精清而少）→ 筋伤（精变而臭）→ 骨伤（精出不射）→ 体伤（阴衰不起）。每亮一盏灯说明离红线更近一步。前三种出现就该减频调作息。</p></div></div></div>
@@ -616,7 +660,7 @@
 </div>
 
 <!-- 十动不泄 -->
-<h3>十动不泄：忍一次蓄一次</h3>
+<h3 id="hp-shidong">十动不泄：忍一次蓄一次</h3>
 <div class="signal-card">
   <button type="button" class="signal-header" aria-expanded="false" onclick="toggleSignalCard(this)">
     <span class="signal-num signal-num-accent3">动</span>
@@ -648,31 +692,36 @@
 </div>
 
 <!-- 腹式呼吸 -->
-<h3>腹式呼吸五步法</h3>
+<h3 id="hp-breath">腹式呼吸五步法</h3>
 <div class="breath-widget" id="breath-widget" role="region" aria-label="丹田腹式呼吸节律图">
   <div class="breath-visual">
     <svg class="breath-wave" viewBox="0 0 360 110" aria-hidden="true">
       <line x1="16" y1="90" x2="344" y2="90" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-      <path d="M 16 86 C 58 86, 86 24, 130 24 L 188 24 C 236 24, 276 86, 344 86" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+      <path id="breath-wave-path" d="M 16 86 C 58 86, 86 24, 130 24 L 188 24 C 236 24, 276 86, 344 86" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
       <path d="M 16 86 C 58 86, 86 24, 130 24 L 188 24 C 236 24, 276 86, 344 86 L 344 90 L 16 90 Z" fill="var(--accent)" fill-opacity="0.08"/>
       <circle cx="130" cy="24" r="3.5" fill="var(--accent)"/>
       <circle cx="188" cy="24" r="3.5" fill="var(--accent2)"/>
+      <circle class="breath-playhead" r="4" fill="var(--accent)" opacity="0"/>
       <text x="64" y="106" font-size="14" fill="var(--text3)" text-anchor="middle">鼻吸 4s</text>
       <text x="159" y="16" font-size="14" fill="var(--accent)" text-anchor="middle">停顿 2s</text>
       <text x="274" y="106" font-size="14" fill="var(--text3)" text-anchor="middle">缓呼 6s</text>
     </svg>
     <div class="breath-orb-wrap" aria-hidden="true">
       <svg class="breath-orb-svg" viewBox="0 0 84 84">
-        <circle cx="42" cy="42" r="34" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle class="breath-ripple breath-ripple-1" cx="42" cy="42" r="19" fill="none" stroke="var(--accent)" stroke-width="1"/>
+        <circle class="breath-ripple breath-ripple-2" cx="42" cy="42" r="19" fill="none" stroke="var(--accent)" stroke-width="1"/>
+        <circle class="breath-ripple breath-ripple-3" cx="42" cy="42" r="19" fill="none" stroke="var(--accent)" stroke-width="1"/>
+        <circle class="breath-orb-dash" cx="42" cy="42" r="34" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
         <circle class="breath-orb-ring" cx="42" cy="42" r="22" fill="var(--accent-a12)" stroke="var(--accent)" stroke-width="1.5"/>
-        <circle cx="42" cy="42" r="5" fill="var(--accent)"/>
+        <circle class="breath-orb-core" cx="42" cy="42" r="5" fill="var(--accent)"/>
       </svg>
     </div>
   </div>
   <div class="breath-meta">
     <div class="breath-title-row">
       <span class="breath-badge">12 秒一息</span>
-      <span class="breath-phase" id="breath-phase-text">吸 4 秒 → 停 2 秒 → 吐少纳多 6 秒</span>
+      <span class="breath-phase" id="breath-phase-text" aria-hidden="true">吸 4 秒 → 停 2 秒 → 吐少纳多 6 秒</span>
+      <span class="sr-only" id="breath-sr-status" role="status"></span>
     </div>
     <p class="breath-caption">小腹微鼓靠气「撑」起，胸部保持放松，每天练习 20–30 分钟同步锻炼盆底肌律动。</p>
     <button type="button" class="btn-mini breath-toggle-btn" aria-pressed="false" onclick="toggleBreathGuide(this)">跟随节律</button>
@@ -705,18 +754,18 @@
 </div>
 
 <!-- 八益摘要 -->
-<h3>八益处方速览</h3>
+<h3 id="hp-bayi">八益处方速览</h3>
 <div class="card-grid" id="bayi-grid"></div>
 
 <!-- ==================== 进阶功法（第十二章） ==================== -->
-<h3>进阶功法</h3>
+<h3 id="hp-advanced">进阶功法</h3>
 <p class="section-desc">导引、胎息、脚趾运动、采阴补阳——从呼吸到肢体到交合，层层递进的功法体系。</p>
 
 <!-- ==================== Ch12-1: 导引法 ==================== -->
 <section class="section" id="sec-daoyin">
-  <h3>导引法（华佗五禽）<span class="chapter-badge">第十二章</span></h3>
+  <h3>导引法（华佗五禽）</h3>
   <p class="section-desc">房中术的肢体功法源头——从庄子到华佗的柔软体操传统</p>
-  <div class="card-grid cols2">
+  <div class="card-grid read-flow flow-cols">
     <!-- Card 1: 导引法总论 -->
     <div class="card" >
       <div class="card-tag tag-source">功法渊源</div>
@@ -744,9 +793,9 @@
 
 <!-- ==================== Ch12-2: 胎息法 ==================== -->
 <section class="section" id="sec-taixi">
-  <h3>胎息法<span class="chapter-badge">第十二章</span></h3>
+  <h3>胎息法</h3>
   <p class="section-desc">把呼吸练回胎儿状态——极慢、极深、几乎不呼的闭气修炼</p>
-  <div class="card-grid cols2">
+  <div class="card-grid read-flow flow-cols">
     <!-- Card 1: 什么是胎息 -->
     <div class="card" >
       <div class="card-tag tag-type">核心概念</div>
@@ -789,9 +838,9 @@
 
 <!-- ==================== Ch12-3: 脚趾运动 ==================== -->
 <section class="section" id="sec-toe">
-  <h3>脚趾运动<span class="chapter-badge">第十二章</span></h3>
+  <h3>脚趾运动</h3>
   <p class="section-desc">经络从脚趾直通性器——脚趾的灵活性决定下半身的力量</p>
-  <div class="card-grid cols2">
+  <div class="card-grid read-flow flow-cols">
     <!-- Card 1: 经络连接+五趾五脏 -->
     <div class="card" >
       <div class="card-tag tag-type">经络原理</div>
@@ -843,9 +892,9 @@
 
 <!-- ==================== Ch12-4: 采阴补阳/采阳补阴 ==================== -->
 <section class="section" id="sec-cai">
-  <h3>采阴补阳 / 采阳补阴<span class="chapter-badge">第十二章</span></h3>
+  <h3>采阴补阳 / 采阳补阴</h3>
   <p class="section-desc">呼吸法和还精法的终极应用——双方在交合中互相调动、互相滋养</p>
-  <div class="card-grid cols2">
+  <div class="card-grid read-flow flow-cols">
     <!-- Card 1: 概念+肉蒲团 -->
     <div class="card" >
       <div class="card-tag tag-type">理论概念</div>
@@ -879,9 +928,9 @@
 
 <!-- ==================== Ch12-5: 每日练习时间表 ==================== -->
 <section class="section" id="sec-schedule">
-  <h3>每日练习时间表<span class="chapter-badge">第十二章</span></h3>
+  <h3>每日练习时间表</h3>
   <p class="section-desc">把呼吸、胎息、脚趾、骨盆底肌整合为每日可执行的计划</p>
-  <div class="card-grid cols2">
+  <div class="card-grid read-flow flow-cols">
     <!-- Card 1: 晨起+白天+晚间 -->
     <div class="card" >
       <div class="card-tag tag-attr">日常练功</div>
@@ -934,14 +983,14 @@
 
 <!-- ==================== Ch12-6: 五个字总结 ==================== -->
 <section class="section" id="sec-five">
-  <h3>五个字总结：沉蓄控通合<span class="chapter-badge">第十二章</span></h3>
+  <h3>五个字总结：沉蓄控通合</h3>
   <p class="section-desc">素女说「练气数行，去故纳新，以自助也」——功夫在床下练，用在床上</p>
-  <div class="card-grid cols2">
+  <div class="card-grid read-flow flow-cols">
     <!-- Card 1: 五个字详解 -->
     <div class="card" >
       <div class="card-tag tag-type">核心要义</div>
       <div class="card-title">沉、蓄、控、通、合——五个字的完整释义</div>
-      <div class="card-body">丹田呼吸练「沉」，胎息法练「蓄」，交合呼吸练「控」，脚趾运动练「通」，采阴补阳练「合」。五字各对应一个功法，合起来就是整个第十二章的骨架。</div>
+      <div class="card-body">丹田呼吸练「沉」，胎息法练「蓄」，交合呼吸练「控」，脚趾运动练「通」，采阴补阳练「合」。五字各对应一个功法，合起来就是整个进阶功法体系的骨架。</div>
       <div class="expand-panel"><div class="prose">
         <p><strong>沉——丹田呼吸练出来的：</strong>气往下沉，力往下沉，兴奋不往上冲。腹式呼吸训练的核心就是把呼吸从胸腔拉到腹腔，把兴奋的上升趋势压下去。丹田气稳，腰胯才能有节律地动，不会一上来就喘、乱、泄。</p>
         <p><strong>蓄——胎息法练出来的：</strong>气蓄在体内，精蓄在丹田，吐少纳多。减少呼吸频率，延长闭气时间，把精气储存在体内不外泄。这和运动员的核心力量训练一个道理——把能量蓄在身体中心，用的时候才爆发。</p>
@@ -969,6 +1018,8 @@
   </div>
 </section>
 
+</div><!-- /health-body -->
+</div><!-- /health-layout -->
 </div><!-- /health-practice -->
 
 <!-- TAB 2: 知识自检 -->
@@ -983,7 +1034,7 @@
 <!-- Self-check -->
 <h3>两性健康常识</h3>
 <p class="section-desc">疼痛、高潮障碍、口交、浴后时机、生理周期——日常细节决定性生活质量。</p>
-<div class="card-grid cols2">
+<div class="card-grid read-flow flow-cols">
   <div class="card" >
     <div class="card-tag tag-alert">疼痛</div><div class="card-title">性交疼痛常见原因</div><div class="card-body">前戏不充分是最常见原因。女方从唤起到完全润滑需要时间，短则几分钟长则十几分钟。天然润滑不够时用润滑剂或唾液辅助。</div>
     <div class="expand-panel"><div class="prose"><p>第一次性经验时处女膜破裂和阴道扩张会有轻微疼痛和少量出血——正常。关键是男方足够温柔。如果痛感强烈必须立刻停止。</p><p>深处疼痛往往是阴茎推送时刺激到子宫颈甚至牵连卵巢。换个姿势通常能改善，侧卧位或女上位让女方完全控制深度和角度。持续疼痛或性交后经常出血应看医生。</p><p><strong>阴茎太大的问题：</strong>正常阴道完全可以适应各种尺寸。真正的问题往往是阴道口周围环状肌肉不自主痉挛——阴道痉挛。绝大多数可通过七步方案自愈：认识身体→热水澡放松→水中探索→练习放松→伴侣参与→尝试性交→善待自己。</p></div></div>
@@ -1008,7 +1059,7 @@
 
 <!-- 13个不要 -->
 <h3 id="health-donts">13个不要</h3>
-<div class="card-grid cols3">
+<div class="card-grid read-flow flow-cols">
   <div class="card" ><div class="card-title">不要带病过性生活</div><div class="card-body">正患有严重器质性疾病且医生已嘱咐不能过性生活的，不要勉强。传染性结核病、性病期间，必须停止性交。</div><div class="expand-panel"><div class="prose"><p>身体在对抗疾病的时候，正气全部用来抗邪，没有余力分给房事。这不是建议，是硬性底线。</p></div></div></div>
   <div class="card" ><div class="card-title">不要疲劳性交</div><div class="card-body">性生活要消耗体力和精力，精神或身体疲惫时往往达不到高潮，双方都不满意。</div><div class="expand-panel"><div class="prose"><p>特别是劳累后立刻行房，会损害健康。忙了一天先休息，恢复精力后再来。</p></div></div></div>
   <div class="card" ><div class="card-title">不要心情不好时勉强</div><div class="card-body">一方情绪不佳时勉强进行，不仅无法和谐，还会让情绪不好的一方产生反感。</div><div class="expand-panel"><div class="prose"><p>如果反复发生，会导致女方性冷淡或男方阳痿。情绪不对，身体也不听使唤，硬来只会把两个人都搞伤。</p></div></div></div>
@@ -1026,7 +1077,7 @@
 
 <!-- 受孕与择偶 -->
 <h3>受孕与择偶</h3>
-<div class="card-grid cols2">
+<div class="card-grid read-flow flow-cols">
   <div class="card" >
     <div class="card-tag tag-type">时机</div><div class="card-title">受孕三要素</div><div class="card-body">经后三天、丑时（凌晨1-3点）行事、浅进易受孕。素女说「常乘生气」——在生命力最旺盛的时候做这件事。</div>
     <div class="expand-panel"><div class="prose"><p><strong>经后三天：</strong>子宫内膜刚脱落完毕开始重新生长，胞宫既空且暖——空则能容，暖则能养。过了窗口期气血向外疏散，受孕概率下降。</p><p><strong>丑时行事：</strong>凌晨1-3点是肝经流注时辰，气血集中灌入肝脏。子时（23-1点）一阳初生，到丑时阳气蓄积但未外散——男子精气充盈，女子血归胞宫。</p><p><strong>浅进：</strong>浅入则精液集中在宫颈口附近，更容易进入子宫。深刺让精液送到阴道后穹窿反而离宫颈口远了。体位建议女方仰卧臀部垫高，交合后保持姿势不动。</p></div></div>
@@ -1054,11 +1105,11 @@
 
 <!-- ==================== Ch13-1: 早泄的真正定义 ==================== -->
 <section class="section" id="sec-pe">
-  <h3>早泄的真正定义<span class="chapter-badge">第十三章</span></h3>
+  <h3>早泄的真正定义</h3>
   <p class="section-desc">大多数男人以为自己早泄，其实不是——这是性学领域被误解最深的概念之一</p>
-  <div class="card-grid cols2">
+  <div class="card-grid faq-grid">
     <!-- Card 1: 定义+误判 -->
-    <div class="card" >
+    <div class="card faq-card">
       <div class="card-tag tag-type">诊断标准</div>
       <div class="card-title">三种真早泄 + 常见误判 + 时间参考</div>
       <div class="card-body">真正的早泄只有三种：插入即泄、插入一两下即泄、未插入即泄。关键词是「极早期」。「无法支撑到妻子高潮」不叫早泄，是协调问题。</div>
@@ -1076,7 +1127,7 @@
       </div></div>
     </div>
     <!-- Card 2: 因素+延迟四法 -->
-    <div class="card" >
+    <div class="card faq-card">
       <div class="card-tag tag-attr">应对方法</div>
       <div class="card-title">包皮因素 + 心理因素 + 延迟射精四法</div>
       <div class="card-body">生理因素：包茎导致龟头过度敏感。心理因素：负罪感、焦虑、恐惧等。延迟四法：体位变换法、意识转移法、间歇法、深浅配合法。</div>
@@ -1100,11 +1151,11 @@
 
 <!-- ==================== Ch13-2: 迟泄 ==================== -->
 <section class="section" id="sec-delay">
-  <h3>迟泄<span class="chapter-badge">第十三章</span></h3>
+  <h3>迟泄</h3>
   <p class="section-desc">另一个被忽视的极端——危害比早泄更大，因为它让痛苦持续更久</p>
-  <div class="card-grid cols2">
+  <div class="card-grid faq-grid">
     <!-- Card 1: 定义+原因 -->
-    <div class="card" >
+    <div class="card faq-card">
       <div class="card-tag tag-type">诊断定义</div>
       <div class="card-title">什么是迟泄 + 怎么来的</div>
       <div class="card-body">性交持续超过一小时以上，双方仍无法达到快感高潮，或虽有少许快感但精液射不出来，即为迟泄。最常见原因是延迟射精训练过了头——刹车踩太久，想松时刹车片已经粘住了。</div>
@@ -1118,7 +1169,7 @@
       </div></div>
     </div>
     <!-- Card 2: 伤害+纠正 -->
-    <div class="card" >
+    <div class="card faq-card">
       <div class="card-tag tag-alert">伤害与纠正</div>
       <div class="card-title">对双方的伤害 + 纠正方法</div>
       <div class="card-body">妻子经历：期待→焦急→勉强→厌烦→失望→痛苦。丈夫：想射射不出，体力耗尽，挫败感积累成心理障碍。纠正：停掉所有延迟训练，选对男性刺激最大的体位，以阴道口为界进出运动。</div>
@@ -1140,11 +1191,11 @@
 
 <!-- ==================== Ch13-3: 勃起障碍 ==================== -->
 <section class="section" id="sec-ed">
-  <h3>勃起障碍<span class="chapter-badge">第十三章</span></h3>
+  <h3>勃起障碍</h3>
   <p class="section-desc">偶尔的不举是正常的——恐惧比疾病本身更可怕</p>
-  <div class="card-grid cols2">
+  <div class="card-grid faq-grid">
     <!-- Card 1: 原因+冷水疗法 -->
-    <div class="card" >
+    <div class="card faq-card">
       <div class="card-tag tag-alert">病因与疗法</div>
       <div class="card-title">后天性阳痿的原因 + 冷水疗法</div>
       <div class="card-body">病因：生殖器疾病、勃起中枢兴奋性缺乏、反射神经障碍、手淫和性交过多致麻痹性阳痿。冷水疗法：神经性阳痿者常以冷水毛巾洗擦阴部，通过温差刺激激活自我修复。</div>
@@ -1160,7 +1211,7 @@
       </div></div>
     </div>
     <!-- Card 2: 核心逻辑 -->
-    <div class="card" >
+    <div class="card faq-card">
       <div class="card-tag tag-type">核心逻辑</div>
       <div class="card-title">恐惧本身才是最大的病因</div>
       <div class="card-body">偶尔的勃起不全是正常现象，任何人在漫长婚姻岁月中都会遇到。这时候应该让丈夫充分休息，不宜勉强施行性交。尤其不要表示不满或随便批评——伤了自尊心，生理上的偶然不振可能发展成心理上的长期障碍。</div>
@@ -1182,11 +1233,11 @@
 
 <!-- ==================== Ch13-4: 淫羊藿/仙灵脾酒 ==================== -->
 <section class="section" id="sec-yinyanghuo">
-  <h3>淫羊藿 / 仙灵脾酒<span class="chapter-badge">第十三章</span></h3>
+  <h3>淫羊藿 / 仙灵脾酒</h3>
   <p class="section-desc">古人的「媚药之王」——从牧羊人的偶然发现到蔡一藩经典处方</p>
-  <div class="card-grid cols2">
+  <div class="card-grid faq-grid">
     <!-- Card 1: 发现+药理 -->
-    <div class="card" >
+    <div class="card faq-card">
       <div class="card-tag tag-type">发现故事</div>
       <div class="card-title">牧羊人的偶然发现 + 药理机制</div>
       <div class="card-body">蔡一藩记录：牧羊人发现一只公羊一天交配上百次，调查后发现这只羊总吃同一种草，自己试吃后欲火大增。这就是淫羊藿的名字由来。现代药理：含淫羊藿苷(icariin)，能促进NO释放、扩张血管、改善海绵体充血。</div>
@@ -1198,7 +1249,7 @@
       </div></div>
     </div>
     <!-- Card 2: 处方+保肾丸+注意事项 -->
-    <div class="card" >
+    <div class="card faq-card">
       <div class="card-tag tag-attr">处方剂量</div>
       <div class="card-title">蔡一藩处方：基础方 + 仙灵脾酒 + 保肾丸 + 注意事项</div>
       <div class="card-body">基础煎剂：淫羊藿20g+茯苓10g+大枣3枚。仙灵脾酒（主力）：淫羊藿60g+茯苓30g+大枣9枚，蒸晒三次后浸酒加蜂蜜100g，密封一个月，每睡前饮一小杯(20-30ml)。</div>
@@ -1347,7 +1398,7 @@
 
 </div>
 
-<div class="card-grid cols3">
+<div class="card-grid read-flow flow-cols">
 
 <div class="card" data-tags="pingbu" onclick="openCardModal(this)" tabindex="0" role="button">
   <div class="card-tag tag-source">养生方</div>
@@ -1639,7 +1690,7 @@
   <section class="herb-detail" id="herb-detail-herb" aria-live="polite"></section>
 </div>
 
-<div class="card-grid cols3">
+<div class="card-grid read-flow flow-cols">
 
 <div class="card" onclick="openCardModal(this)" tabindex="0" role="button">
   <div class="card-tag tag-attr">补阳</div>
@@ -1840,7 +1891,7 @@
   <section class="herb-detail" id="herb-detail-modern" aria-live="polite"></section>
 </div>
 
-<div class="card-grid cols2">
+<div class="card-grid read-flow flow-cols">
 
 <div class="card" onclick="openCardModal(this)" tabindex="0" role="button">
   <div class="card-tag tag-type">PDE5抑制剂</div>
@@ -1939,6 +1990,14 @@
   </div></div>
 </div>
 
+</div>
+<div class="safety-band" role="note" aria-label="现代药物绝对禁忌">
+  <div class="safety-label">绝对禁忌</div>
+  <ul class="safety-items">
+    <li><b>PDE5 × 硝酸酯</b>严禁同用，可致致命性低血压；西地那非停药后需间隔 24 小时、他达拉非 48 小时方可使用硝酸酯。</li>
+    <li><b>睾酮补充</b>有生育需求者禁用；使用期间监测红细胞压积与 PSA。</li>
+    <li><b>勿自行叠加</b>L-精氨酸不宜与西地那非同服；所有药物均须医师评估后使用。</li>
+  </ul>
 </div>
 </div><!-- /herb-modern -->
 

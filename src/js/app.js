@@ -2,7 +2,7 @@
 // ===== NAVIGATION =====
 const pageScroll = {};
 function showPage(pageName, resetScroll) {
-  if (_breathTimer && pageName !== 'health') {
+  if (_breathPlaying && pageName !== 'health') {
     var bt = document.querySelector('#breath-widget .breath-toggle-btn');
     if (bt && bt.getAttribute('aria-pressed') === 'true') toggleBreathGuide(bt);
   }
@@ -120,28 +120,28 @@ function filterReadher(cat, btn) {
     c.setAttribute('aria-selected', on ? 'true' : 'false');
   });
   var section = document.getElementById('readher-foreplay');
+  if (!section) return;
   var currentH = section.offsetHeight;
   section.style.minHeight = currentH + 'px';
-  // Fade out all content
   var allEls = section.querySelectorAll('[data-cat], h3, p.section-intro, p.section-desc, .card-grid');
   allEls.forEach(function(el) {
     if (el.closest('.sr')) return;
     el.style.transition = 'opacity 0.1s ease'; el.style.opacity = '0';
   });
   setTimeout(function() {
-    document.querySelectorAll('#readher-foreplay [data-cat]').forEach(function(el) {
+    section.querySelectorAll('[data-cat]').forEach(function(el) {
       el.style.display = (cat === 'all' || el.dataset.cat === cat) ? '' : 'none';
     });
     if (cat !== 'all') {
-      document.querySelectorAll('#readher-foreplay > h3:not([data-cat]), #readher-foreplay > p.section-desc:not([data-cat])').forEach(function(el) {
+      section.querySelectorAll(':scope > h3:not([data-cat]), :scope > p.section-desc:not([data-cat])').forEach(function(el) {
         el.style.display = 'none';
       });
     } else {
-      document.querySelectorAll('#readher-foreplay > h3, #readher-foreplay > p.section-desc').forEach(function(el) {
+      section.querySelectorAll(':scope > h3, :scope > p.section-desc').forEach(function(el) {
         el.style.display = '';
       });
     }
-    // Stagger fade in visible elements
+    updateStepLayout();
     var visible = section.querySelectorAll('[data-cat]:not([style*="display: none"])');
     visible.forEach(function(el, i) {
       if (el.classList.contains('sr')) return;
@@ -480,7 +480,7 @@ const techniques = [
 
 // ===== 体位示意剪影图 =====
 // 来源：Libido 开源图库，560w WebP，sepia 烘焙。
-var POSE_MAP = {"longfan":{"file":"classic","match":"exact"},"hubu":{"file":"doggy_style","match":"exact"},"yuanbo":{"file":"shoulder_holder","match":"approximate","note":"图为跪姿托腿，本式为肩担其腿"},"chanfu":{"file":"prone_tiger","match":"exact"},"guiteng":{"file":"fold","match":"exact"},"fengxiang":{"file":"close_up","match":"approximate","note":"图为全身俯贴的男上，本式强调肘撑低伏"},"tushunhao":{"file":"reverse_cowgirl","match":"approximate","note":"图为反骑上身，本式强调慢、细、轻、柔"},"yujielin":{"file":"rider","match":"approximate","note":"图为骑乘，本式要求浅插"},"hejiaojing":{"file":"lotus_blossom","match":"exact"},"bayi_gujing":{"file":"star","match":"exact"},"bayi_anqi":{"file":"deckchair","match":"approximate","note":"图为仰卧抬腿，无高枕"},"bayi_licang":{"file":"slip","match":"exact"},"bayi_qianggu":{"file":"sidekick","match":"approximate","note":"图为侧卧不对称，未区分左右腿"},"bayi_tiaomai":{"file":"sidekick","match":"approximate","note":"与强骨同图，左右腿对称式"},"bayi_xuxue":{"file":"rider","match":"exact"},"bayi_yiye":{"file":"doggy_style","match":"approximate","note":"图为通用后入，无骨盆垫高"},"ssf_xuchoumou":{"file":"visitor","match":"approximate","note":"图为站立相拥，可作前戏氛围图"},"ssf_shenqianquan":{"file":null,"match":"none","note":"图库无握手类可用图"},"ssf_pusaiyu":{"file":null,"match":"none","note":"无对应图"},"ssf_qilinjiao":{"file":null,"match":"none","note":"无对应图"},"ssf_canchanmian":{"file":"fold","match":"approximate","note":"图为折腿，无四肢缠绕"},"ssf_longwanzhuan":{"file":"fold","match":"exact"},"ssf_yubimu":{"file":"catherine_wheel","match":"exact"},"ssf_yantongxin":{"file":"classic","match":"approximate","note":"图为标准男上，未体现直腿互抱"},"ssf_feicuijiao":{"file":"deckchair","match":"approximate","note":"图为同类姿势示意"},"ssf_yuanyanghe":{"file":"slip","match":"exact"},"ssf_kongfandie":{"file":"rider","match":"approximate","note":"图为骑乘，本式为对坐撑膝"},"ssf_beifeixiao":{"file":"reverse_cowgirl","match":"exact"},"ssf_yangaisong":{"file":"fold","match":"approximate","note":"图为折腿，无双腿交叉"},"ssf_lintanzhu":{"file":"visitor","match":"exact"},"ssf_luanshuangwu":{"file":"slide","match":"approximate","note":"图为俯卧相叠，本式为面对面贴合"},"ssf_fengjiangchu":{"file":"rider","match":"approximate","note":"体型差是本式附加条件，图未体现"},"ssf_haiouxiang":{"file":"right_angle","match":"exact"},"ssf_yemayue":{"file":"shoulder_holder","match":"approximate","note":"图为跪姿托腿，本式为双腿架肩"},"ssf_jichengzu":{"file":"deckchair","match":"approximate","note":"图为同类姿势示意"},"ssf_mayaoti":{"file":"shoulder_holder","match":"approximate","note":"图为托腿，本式为一腿搭肩"},"ssf_baihuteng":{"file":"deckchair","match":"approximate","note":"图为同类姿势示意"},"ssf_xuanchanfu":{"file":"prone_tiger","match":"approximate","note":"图为后入跪姿，本式为趴伏贴背"},"ssf_shanyangduishu":{"file":"lap_top","match":"exact"},"ssf_jilinchang":{"file":null,"match":"none","note":"无对应图"},"ssf_danxuefengyou":{"file":"fold","match":"approximate","note":"图为折腿，无自举腿"},"ssf_xuanmingpengzhu":{"file":"shoulder_holder","match":"approximate","note":"图为托腿，本式为双臂托双腿"},"ssf_yinyuanbaoshu":{"file":"lotus_blossom","match":"exact"},"ssf_maoshutongxue":{"file":null,"match":"none","note":"无对应图"},"ssf_sanchunlv":{"file":"standing_wheelbarrow","match":"exact"},"ssf_sanqiugou":{"file":"spider","match":"approximate","note":"图为背对背跪趴、臀贴臀，与本式姿态一致；性别特征弱，手部动作不可见"},"normal-pos":{"file":"classic","match":"exact"},"stretch-pos":{"file":"classic","match":"approximate","note":"图为标准男上，双腿分开；本式为并腿"},"highwaist-pos":{"file":"classic","match":"approximate","note":"图为标准男上，无腰臀垫高"},"flexion-pos":{"file":"fold","match":"exact"},"reverse-pos":{"file":"rider","match":"approximate","note":"图为跨坐骑乘，本式为伏卧其上"},"cowgirl-pos":{"file":"rider","match":"exact"},"front-side-pos":{"file":"catherine_wheel","match":"exact"},"rear-side-pos":{"file":"slip","match":"exact"},"rear-pos":{"file":"slide","match":"exact"},"knee-elbow-pos":{"file":"doggy_style","match":"exact"},"front-sit-pos":{"file":"lotus_blossom","match":"exact"},"rear-sit-pos":{"file":"lap_top","match":"exact"},"standing-pos":{"file":"from_behind","match":"exact"}};
+var POSE_MAP = {"longfan":{"file":"classic","match":"exact"},"hubu":{"file":"doggy_style","match":"exact"},"yuanbo":{"file":"shoulder_holder","match":"approximate","note":"图为跪姿托腿，本式为肩担其腿"},"chanfu":{"file":"prone_tiger","match":"exact"},"guiteng":{"file":"fold","match":"exact"},"fengxiang":{"file":"close_up","match":"approximate","note":"图为全身俯贴的男上，本式强调肘撑低伏"},"tushunhao":{"file":"reverse_cowgirl","match":"approximate","note":"图为反骑上身，本式强调慢、细、轻、柔"},"yujielin":{"file":"rider","match":"approximate","note":"图为骑乘，本式要求浅插"},"hejiaojing":{"file":"lotus_blossom","match":"exact"},"bayi_gujing":{"file":"star","match":"exact"},"bayi_anqi":{"file":"deckchair","match":"approximate","note":"图为仰卧抬腿，无高枕"},"bayi_licang":{"file":"slip","match":"exact"},"bayi_qianggu":{"file":"sidekick","match":"approximate","note":"图为侧卧不对称，未区分左右腿"},"bayi_tiaomai":{"file":"sidekick","match":"approximate","note":"与强骨同图，左右腿对称式"},"bayi_xuxue":{"file":"rider","match":"exact"},"bayi_yiye":{"file":"doggy_style","match":"approximate","note":"图为通用后入，无骨盆垫高"},"ssf_xuchoumou":{"file":"visitor","match":"approximate","note":"图为站立相拥，可作前戏氛围图"},"ssf_shenqianquan":{"file":"shenqianquan","match":"exact"},"ssf_pusaiyu":{"file":"pusaiyu","match":"exact"},"ssf_qilinjiao":{"file":"qilinjiao","match":"exact"},"ssf_canchanmian":{"file":"fold","match":"approximate","note":"图为折腿，无四肢缠绕"},"ssf_longwanzhuan":{"file":"fold","match":"exact"},"ssf_yubimu":{"file":"catherine_wheel","match":"exact"},"ssf_yantongxin":{"file":"classic","match":"approximate","note":"图为标准男上，未体现直腿互抱"},"ssf_feicuijiao":{"file":"deckchair","match":"approximate","note":"图为同类姿势示意"},"ssf_yuanyanghe":{"file":"slip","match":"exact"},"ssf_kongfandie":{"file":"rider","match":"approximate","note":"图为骑乘，本式为对坐撑膝"},"ssf_beifeixiao":{"file":"reverse_cowgirl","match":"exact"},"ssf_yangaisong":{"file":"fold","match":"approximate","note":"图为折腿，无双腿交叉"},"ssf_lintanzhu":{"file":"visitor","match":"exact"},"ssf_luanshuangwu":{"file":"slide","match":"approximate","note":"图为俯卧相叠，本式为面对面贴合"},"ssf_fengjiangchu":{"file":"rider","match":"approximate","note":"体型差是本式附加条件，图未体现"},"ssf_haiouxiang":{"file":"right_angle","match":"exact"},"ssf_yemayue":{"file":"shoulder_holder","match":"approximate","note":"图为跪姿托腿，本式为双腿架肩"},"ssf_jichengzu":{"file":"deckchair","match":"approximate","note":"图为同类姿势示意"},"ssf_mayaoti":{"file":"shoulder_holder","match":"approximate","note":"图为托腿，本式为一腿搭肩"},"ssf_baihuteng":{"file":"deckchair","match":"approximate","note":"图为同类姿势示意"},"ssf_xuanchanfu":{"file":"prone_tiger","match":"approximate","note":"图为后入跪姿，本式为趴伏贴背"},"ssf_shanyangduishu":{"file":"lap_top","match":"exact"},"ssf_jilinchang":{"file":"jilinchang","match":"exact"},"ssf_danxuefengyou":{"file":"fold","match":"approximate","note":"图为折腿，无自举腿"},"ssf_xuanmingpengzhu":{"file":"shoulder_holder","match":"approximate","note":"图为托腿，本式为双臂托双腿"},"ssf_yinyuanbaoshu":{"file":"lotus_blossom","match":"exact"},"ssf_maoshutongxue":{"file":"maoshutongxue","match":"exact"},"ssf_sanchunlv":{"file":"standing_wheelbarrow","match":"exact"},"ssf_sanqiugou":{"file":"spider","match":"approximate","note":"图为背对背跪趴、臀贴臀，与本式姿态一致；性别特征弱，手部动作不可见"},"normal-pos":{"file":"classic","match":"exact"},"stretch-pos":{"file":"classic","match":"approximate","note":"图为标准男上，双腿分开；本式为并腿"},"highwaist-pos":{"file":"classic","match":"approximate","note":"图为标准男上，无腰臀垫高"},"flexion-pos":{"file":"fold","match":"exact"},"reverse-pos":{"file":"rider","match":"approximate","note":"图为跨坐骑乘，本式为伏卧其上"},"cowgirl-pos":{"file":"rider","match":"exact"},"front-side-pos":{"file":"catherine_wheel","match":"exact"},"rear-side-pos":{"file":"slip","match":"exact"},"rear-pos":{"file":"slide","match":"exact"},"knee-elbow-pos":{"file":"doggy_style","match":"exact"},"front-sit-pos":{"file":"lotus_blossom","match":"exact"},"rear-sit-pos":{"file":"lap_top","match":"exact"},"standing-pos":{"file":"from_behind","match":"exact"}};
 var POSE_IMAGES = window.__POSE_IMAGES_LOCAL__ || {};
 function poseFor(id) {
   var m = POSE_MAP[id];
@@ -492,6 +492,28 @@ function poseFor(id) {
 
 // ===== RENDER TECHNIQUES =====
 let compareSlots = [];
+function renderTechStarter() {
+  const track = document.getElementById('tech-starter-track');
+  if (!track) return;
+  const picks = ['longfan','bayi_gujing','ssf_xuchoumou','ssf_yubimu','hejiaojing','ssf_kongfandie'];
+  const items = picks.map(function(id) {
+    return techniques.find(function(t) { return t.id === id; });
+  }).filter(Boolean);
+  track.innerHTML = items.map(function(t) {
+    const pose = poseFor(t.id);
+    const art = pose
+      ? '<span class="ts-art"><img src="' + pose.src + '" alt="" loading="lazy"></span>'
+      : '<span class="ts-art ts-art-empty" aria-hidden="true"><span>式</span></span>';
+    const k = Math.round(t.depth);
+    const dots = '●'.repeat(k) + '○'.repeat(5 - k);
+    return '<button type="button" class="ts-item" onclick="openTechModal(\'' + t.id + '\', this)">' +
+      art +
+      '<span class="ts-body"><span class="ts-name">' + t.name + '</span>' +
+      '<span class="ts-desc">' + t.desc + '</span>' +
+      '<span class="ts-meta">' + t.source + ' · 深度 ' + dots + '</span></span>' +
+    '</button>';
+  }).join('');
+}
 function renderTechniques(filter, skipStagger) {
   const grid = document.getElementById('technique-grid');
   let filtered = techniques;
@@ -1149,6 +1171,72 @@ function openCardModal(cardEl) {
     console.error('openCardModal error:', e);
   }
 }
+function openTextModal(i) {
+  var t = textData[i];
+  if (!t) return;
+  var html = '<p class="tm-cite-original">' + t.original + '</p>'
+    + '<p class="tm-cite-vern">' + t.vernacular + '</p>';
+  openGenericModal(t.source, html, {
+    tags: '<span class="card-tag">' + t.theme + '</span>',
+    bodyPreview: t.vernacular.slice(0, 100)
+  }, null);
+}
+function initTextCards() {
+  document.addEventListener('keydown', function(e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var card = e.target.closest ? e.target.closest('.text-card') : null;
+    if (!card || e.target !== card) return;
+    e.preventDefault();
+    card.click();
+  });
+}
+function initFaqCards() {
+  document.querySelectorAll('.faq-grid .card').forEach(function(card) {
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-haspopup', 'dialog');
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var card = e.target.closest ? e.target.closest('.faq-grid .card') : null;
+    if (!card || e.target !== card) return;
+    e.preventDefault();
+    openCardModal(card);
+  });
+}
+function updateStepLayout() {
+  document.querySelectorAll('.step-route').forEach(function(grid) {
+    var cards = Array.prototype.filter.call(grid.children, function(c) {
+      return c.classList && c.classList.contains('card') && c.style.display !== 'none';
+    });
+    cards.forEach(function(c, i) {
+      c.classList.toggle('step-col-right', i % 2 === 1);
+      c.classList.toggle('step-span-full', cards.length % 2 === 1 && i === cards.length - 1);
+    });
+  });
+}
+function initHealthToc() {
+  var root = document.getElementById('health-practice');
+  if (!root) return;
+  var links = Array.prototype.slice.call(root.querySelectorAll('.htoc-link'));
+  var pairs = [];
+  links.forEach(function(a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) pairs.push([el, a]);
+  });
+  if (!pairs.length || !('IntersectionObserver' in window)) return;
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(en) {
+      if (!en.isIntersecting) return;
+      var hit = null;
+      pairs.forEach(function(p) { if (p[0] === en.target) hit = p[1]; });
+      if (!hit) return;
+      pairs.forEach(function(p) { p[1].classList.toggle('active', p[1] === hit); });
+    });
+  }, { rootMargin: '-15% 0px -70% 0px' });
+  pairs.forEach(function(p) { obs.observe(p[0]); });
+}
 let techViewMode = 'grid';
 var _viewSwitching = false;
 function toggleTechView(el) {
@@ -1311,108 +1399,20 @@ function openBayiDetail(i) {
     tags: '<span class="card-tag tag-source">八益</span><span class="card-tag tag-attr">' + b.num + '</span>'
   });
 }
-function decorateHealthBands() {
-  const root = document.getElementById('health-practice');
-  if (!root || root.querySelector('.health-band')) return;
-  const direct = Array.from(root.children);
-  function findH3(prefix) {
-    return direct.find(function(el) { return el.tagName === 'H3' && el.textContent.trim().indexOf(prefix) === 0; });
-  }
-  function takeBlock(h3) {
-    if (!h3) return [];
-    const nodes = [];
-    let el = h3;
-    while (el && !(el !== h3 && el.tagName === 'H3')) {
-      nodes.push(el);
-      el = el.nextElementSibling;
-    }
-    return nodes;
-  }
-  const map = {
-    decline: takeBlock(findH3('精力五衰')),
-    ten: takeBlock(findH3('十动不泄')),
-    breath: takeBlock(findH3('腹式呼吸五步法')),
-    bayi: takeBlock(findH3('八益处方速览'))
-  };
-  const ids = { decline: 'health-decline', ten: 'health-ten', breath: 'health-breath', bayi: 'health-bayi' };
-  ['decline', 'ten', 'breath', 'bayi'].forEach(function(k) {
-    if (map[k][0]) map[k][0].id = ids[k];
-  });
-  function makeBand(num, title, desc, groups) {
-    const sec = document.createElement('section');
-    sec.className = 'health-band';
-    const rail = document.createElement('div');
-    rail.className = 'band-rail';
-    rail.innerHTML = '<div class="band-num">' + num + '</div><div class="band-title">' + title + '</div><div class="band-desc">' + desc + '</div>';
-    const body = document.createElement('div');
-    body.className = 'band-body';
-    groups.forEach(function(nodes) { nodes.forEach(function(n) { body.appendChild(n); }); });
-    sec.appendChild(rail);
-    sec.appendChild(body);
-    return sec;
-  }
-  const frag = document.createDocumentFragment();
-  frag.appendChild(makeBand('01', '基础', '五衰预警与呼吸法', [map.decline, map.breath]));
-  frag.appendChild(makeBand('02', '处方', '八益：次数、频次、疗程', [map.bayi]));
-  frag.appendChild(makeBand('03', '自检', '十动阶梯、频次对照与 13 个不要', [map.ten]));
-  root.insertBefore(frag, root.firstChild);
-  const firstBody = root.querySelector('.health-band .band-body');
-  if (firstBody) {
-    const flow = document.createElement('div');
-    flow.className = 'flow-row';
-    flow.innerHTML =
-      `<button type="button" class="flow-node" onclick="scrollToHealth('health-breath')"><span class="flow-num">01</span><span class="flow-name">呼吸</span><span class="flow-desc">五步沉丹田</span></button>` +
-      `<span class="flow-arrow" aria-hidden="true">→</span>` +
-      `<button type="button" class="flow-node" onclick="scrollToHealth('sec-daoyin')"><span class="flow-num">02</span><span class="flow-name">导引</span><span class="flow-desc">六区肢体导引</span></button>` +
-      `<span class="flow-arrow" aria-hidden="true">→</span>` +
-      `<button type="button" class="flow-node" onclick="scrollToHealth('health-bayi')"><span class="flow-num">03</span><span class="flow-name">还精</span><span class="flow-desc">控精与八益处方</span></button>`;
-    firstBody.insertBefore(flow, firstBody.firstChild);
-  }
-  const tenH3 = root.querySelector('#health-ten');
-  if (tenH3) tenH3.insertAdjacentHTML('afterbegin', '<span class="selfcheck-num">01</span> ');
-  const thirdBody = root.querySelectorAll('.health-band .band-body')[2];
-  if (thirdBody) {
-    const row = document.createElement('div');
-    row.className = 'selfcheck-row';
-    row.innerHTML =
-      `<button type="button" class="selfcheck-card" onclick="openHealthTab('knowledge','health-freq')"><span class="selfcheck-num">02</span><span class="selfcheck-title">频次对照</span><span class="selfcheck-desc">20–70 岁 × 素女经 / 玉房秘诀 / 千金方</span></button>` +
-      `<button type="button" class="selfcheck-card" onclick="openHealthTab('knowledge','health-donts')"><span class="selfcheck-num">03</span><span class="selfcheck-title">13 个不要</span><span class="selfcheck-desc">禁忌清单，逐条对照</span></button>`;
-    thirdBody.appendChild(row);
-  }
-  const five = root.querySelector('.grid-five');
-  if (five) five.classList.add('chain');
-  srScan(root);
-}
-function scrollToHealth(id) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  setTimeout(function() {
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, 60);
-}
-function openHealthTab(tab, id) {
-  const tabs = document.querySelectorAll('#page-health .health-tab');
-  const idx = tab === 'knowledge' ? 1 : 0;
-  if (tabs[idx]) switchHealthTab(tab, tabs[idx]);
-  setTimeout(function() {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' });
-  }, 360);
-}
 // ===== FIGURES DATA =====
 const figures = [
   {name:'黄帝',sortYear:-2550,axis:'约前2550',art:'huangdi',caption:'图源：Wellcome Collection L0039314 · CC BY 4.0',era:'约公元前2550年',role:'提问者',related:'Ch1,Ch2,Ch6',desc:'华夏始祖。后宫御女多而不得法，五十岁虚亏。向素女、玄女请教房中之道，开启了这门学问的文献传统。',story:'黄帝的问题很实在：我气力衰竭，脉理不和，终日忧心忡忡，是怎么回事？素女没有讲玄学，直接给了水火之喻。黄帝又问：想射精但忍住不射有什么好处？素女给了他十动的阶梯式回答。这些问答构成了《素女经》的核心。'},
   {name:'素女',sortYear:-2500,axis:'约前2500',art:'sunujing',caption:'图源：《素女经》书影 · Public domain',era:'传说时代',role:'最早的性学导师',related:'Ch1,Ch2,Ch6,Ch8',desc:'房中术第一导师。把男人比作火、女人比作水，四字道破性学底层逻辑。她的九法、十动、五徵、五欲、九气体系，是整部房中术的理论骨架。',story:'素女没有谈玄学，没有讲道德，直接给比喻。这种直面身体、不讲空话的态度，在两千多年后的今天依然少见。她传下来的不是道德规训，是可操作的技术体系。'},
   {name:'彭祖',sortYear:-1900,axis:'约前1900',art:'pengzu',caption:'图源：《仙佛奇踪》卷一 · Public domain',era:'夏商周',role:'八百岁老狐狸',related:'Ch1,Ch3,Ch13',desc:'历史上记载最长寿的人之一。给采女传了三字真言：多御、少泄。孔夫子亲口把自己比作彭祖。',story:'彭祖活了八百岁（传说）。商王派才色兼备的采女去讨教。他直说：想成仙得吃仙丹，但仙丹人间弄不到。退而求其次——房中术。排在仙丹之后、气功之前。这个排序本身就说明问题。'},
-  {name:'采女',sortYear:-1600,axis:'约前1600',era:'商代',role:'最早的房中术学生',related:'Ch1,Ch3',desc:'《列仙全传》说她才色兼备，闻一知十，十分美艳。商王派她去拜访彭祖不是随便选的——要问床上那点事，派一个能让老头开口的女人去。',story:'采女把彭祖教的东西整理成了最早的房中术文献。后来的素女经、玉房秘诀，源头都在她这里。两千年的中国房中术，起点就是一个女人向一个老头的请教。'},
+  {name:'采女',sortYear:-1600,axis:'约前1600',art:'cainv',caption:'古籍白描意象绘',era:'商代',role:'最早的房中术学生',related:'Ch1,Ch3',desc:'《列仙全传》说她才色兼备，闻一知十，十分美艳。商王派她去拜访彭祖不是随便选的——要问床上那点事，派一个能让老头开口的女人去。',story:'采女把彭祖教的东西整理成了最早的房中术文献。后来的素女经、玉房秘诀，源头都在她这里。两千年的中国房中术，起点就是一个女人向一个老头的请教。'},
   {name:'葛洪',sortYear:283,axis:'283',art:'gehong',caption:'图源：Wellcome Collection L0039323 · CC BY 4.0',era:'东晋 283-363',role:'最清醒的批判者',related:'Ch1,Ch12',desc:'把房中术定位为道教三大方术之一。最了不起的是他对房中术功效的清醒判断：高可以治小疾，次可以免虚耗而已。不能成仙，不能消灾，不能升官发财。',story:'当时社会上对房中术的吹嘘离谱——有人说能单行致神仙，能移灾解罪转祸为福，能居室高迁商贾倍利。葛洪的回答干脆利落：此皆巫书妖妄过差之言。一千七百年前就把这条线画清楚了。'},
   {name:'孙思邈',sortYear:541,axis:'541',art:'sunsimiao',caption:'图源：Wellcome Collection L0039324 · CC BY 4.0',era:'唐代 541-682',role:'药王',related:'Ch1,Ch4,Ch13',desc:'活了一百多岁。在《备急千金要方》中专设《房中补益》篇，把房中术的操作流程做了最系统的医学化整理。强调前戏、呼吸导引、控精技术。',story:'他提出的控精法——快要射精时缩下部与腹部，用手指按压会阴穴，叩齿吐气——和1970年代马斯特斯和约翰逊提出的挤压法在原理上高度重合。隔了一千三百年，原理分毫不差。他给的泄精频率最保守：四十岁十六日一次，五十岁二十日一次。自己活了一百多岁，他的话分量不同。'},
   {name:'白行简',sortYear:776,axis:'776',art:'dalefu',caption:'图源：《天地阴阳交欢大乐赋》书影 · Public domain',era:'唐代',role:'文学家',related:'Ch8,Ch16',desc:'白居易的弟弟。写了《天地阴阳交欢大乐赋》，在敦煌石室中被发现。用赋这种最正统的文学体裁来写性——在唐代文人眼中，性不天然属于下流范畴。',story:'赋里描写武则天：打开帐爬上龙床，花容月貌星眼明眸。由侍女搀扶着褪褫衣裳，露出雪玉般肌肤，献出丰润的玉臀，皇帝将阳具三番两次地抽送。用司马相如写上林苑的文体写交合之乐，这种坦荡态度比后来的道学家诚实得多。'},
-  {name:'洞玄子',sortYear:700,axis:'约700',era:'唐代',role:'体位分类学家',related:'Ch10',desc:'唐代道家张鼎的号。整理了三十种交合体位，从叙绸缪到三秋狗，从《诗经》风雅到乡野直白，把散落民间的菜谱编成了正经的烹饪手册。',story:'前四法用诗经意象串起前戏的生理进程：叙绸缪（拥抱）、申缱绻（握手）、曝鳃鱼（女方兴奋）、麒麟角（男方勃起）。二十六种正题体位按角度递进编排。最后两法直接上驴和狗——前二十八种把风雅用尽了，最后两种该说实话了。'},
+  {name:'洞玄子',sortYear:700,axis:'约700',art:'dongxuanzi',caption:'古籍白描意象绘',era:'唐代',role:'体位分类学家',related:'Ch10',desc:'唐代道家张鼎的号。整理了三十种交合体位，从叙绸缪到三秋狗，从《诗经》风雅到乡野直白，把散落民间的菜谱编成了正经的烹饪手册。',story:'前四法用诗经意象串起前戏的生理进程：叙绸缪（拥抱）、申缱绻（握手）、曝鳃鱼（女方兴奋）、麒麟角（男方勃起）。二十六种正题体位按角度递进编排。最后两法直接上驴和狗——前二十八种把风雅用尽了，最后两种该说实话了。'},
   {name:'赵飞燕',sortYear:-45,axis:'前45',art:'zhaofeiyan',caption:'图源：Wikimedia Commons《漢趙飛燕》 · Public domain',era:'汉代',role:'女性修炼者',related:'Ch1,Ch12,Ch16',desc:'从小练行气之术，快速舞步锻炼腰身，束紧腰带，用呼吸锻炼闭气止息力。长期练习使阴部收缩力极强。',story:'成帝晚年阳痿，但每次看到合德的小脚便忽然精力饱满。飞燕的脚被形容为「能为掌上舞」，一双金莲还没有男人一只手掌大。她在汉宫中以气术固宠——帝王的宠爱，很多时候看的是真功夫不是脸。'},
-  {name:'冷寿光',sortYear:100,axis:'约100',era:'东汉',role:'一百六十岁的房中术士',related:'Ch1,Ch12',desc:'《后汉书·方术列传》记载他活了百五六十岁，行容成公御妇人之术。常作摇摆环转头颈运动和深呼吸。头发虽白，气色仍似三四十岁。',story:'冷寿光代表了帝王秘术追求的第一个维度：长寿。一百六十岁大概率有夸大，但他被正史收录——东汉社会上层对房中术作为延寿之术是认真对待的，不是只当淫技。'},
-  {name:'王真',sortYear:120,axis:'约120',era:'东汉',role:'百岁驻颜者',related:'Ch1,Ch12',desc:'年近百岁，面色红润光泽望之不到五十。秘诀是长期练习胎息法和胎食法。',story:'王真代表了第二个维度：驻颜。他的胎息法能练到面容比实际年龄年轻一半。胎食法是不吃谷物只吞舌下唾液——听着玄乎，但唾液中的表皮生长因子和免疫球蛋白确有生理活性。'},
-  {name:'郝孟节',sortYear:180,axis:'约180',era:'东汉',role:'百日不食者',related:'Ch1,Ch12',desc:'嘴里常含一枚大枣，坐定时气息停止身体不动。不吃不喝维持百日不动，形如死人。曹操拜他为众方士总监督。',story:'郝孟节代表了第三个维度：辟谷。百日不食基本可断定夸张，但折射出古人观念——房中术修炼到极致，可以超越凡人生理限制。不食、不眠、不泄，三大标志。'}
+  {name:'冷寿光',sortYear:100,axis:'约100',art:'lengshouguang',caption:'古籍白描意象绘',era:'东汉',role:'一百六十岁的房中术士',related:'Ch1,Ch12',desc:'《后汉书·方术列传》记载他活了百五六十岁，行容成公御妇人之术。常作摇摆环转头颈运动和深呼吸。头发虽白，气色仍似三四十岁。',story:'冷寿光代表了帝王秘术追求的第一个维度：长寿。一百六十岁大概率有夸大，但他被正史收录——东汉社会上层对房中术作为延寿之术是认真对待的，不是只当淫技。'},
+  {name:'王真',sortYear:120,axis:'约120',art:'wangzhen',caption:'古籍白描意象绘',era:'东汉',role:'百岁驻颜者',related:'Ch1,Ch12',desc:'年近百岁，面色红润光泽望之不到五十。秘诀是长期练习胎息法和胎食法。',story:'王真代表了第二个维度：驻颜。他的胎息法能练到面容比实际年龄年轻一半。胎食法是不吃谷物只吞舌下唾液——听着玄乎，但唾液中的表皮生长因子和免疫球蛋白确有生理活性。'},
+  {name:'郝孟节',sortYear:180,axis:'约180',art:'haomengjie',caption:'古籍白描意象绘',era:'东汉',role:'百日不食者',related:'Ch1,Ch12',desc:'嘴里常含一枚大枣，坐定时气息停止身体不动。不吃不喝维持百日不动，形如死人。曹操拜他为众方士总监督。',story:'郝孟节代表了第三个维度：辟谷。百日不食基本可断定夸张，但折射出古人观念——房中术修炼到极致，可以超越凡人生理限制。不食、不眠、不泄，三大标志。'}
 ];
 function jumpFromChapter(page, ch) {
   showPage(page, true);
@@ -1425,15 +1425,17 @@ function jumpFromChapter(page, ch) {
 }
 function renderFigures() {
   const chMap = {1:'overview',2:'overview',3:'overview',4:'overview',5:'readher',6:'techniques',7:'techniques',8:'techniques',9:'techniques',10:'techniques',11:'techniques',12:'health',13:'health',14:'references',15:'references',16:'references'};
+  const pageLabels = {overview:'总览',readher:'前戏·信号',techniques:'技法库',health:'养生处方',references:'文献典籍'};
   const sorted = figures.slice().sort((a, b) => a.sortYear - b.sortYear);
   const frameSvg = '<svg class="np-frame-svg" viewBox="0 0 140 200" preserveAspectRatio="none" aria-hidden="true"><rect x="4" y="4" width="132" height="192" fill="none" stroke="var(--accent)" stroke-width="1"/><path d="M4 18 H18 V4 M122 4 V18 H136 M4 182 H18 V196 M122 196 V182 H136" fill="none" stroke="var(--accent)" stroke-width="1.4"/></svg>';
   document.getElementById('figures-grid').innerHTML = sorted.map((f, i) => {
-    const relatedTags = f.related ? f.related.split(',').map(r => {
-      const ch = r.trim();
-      const num = parseInt(ch.replace('Ch',''));
-      const page = chMap[num] || 'overview';
-      return `<button type="button" class="card-tag tag-source tag-link" onclick="jumpFromChapter('${page}','${ch}')">${ch}</button>`;
-    }).join('') : '';
+    const pages = f.related ? Array.from(new Set(f.related.split(',').map(r => {
+      const num = parseInt(r.trim().replace('Ch',''));
+      return chMap[num] || 'overview';
+    }))) : [];
+    const relatedTags = pages.map(p =>
+      `<button type="button" class="card-tag tag-source tag-link" onclick="jumpFromChapter('${p}')">${pageLabels[p]}</button>`
+    ).join('');
     const art = f.art
       ? `<div class="lit-art art-${f.art}" role="img" aria-label="${f.name}画像"></div><div class="lit-credit">${f.caption}</div>`
       : `<div class="lit-art lit-nameplate" role="img" aria-label="${f.name}雕版文字铭牌">${frameSvg}<span class="np-seal" aria-hidden="true">传</span><span class="np-name">${f.name}</span><span class="np-meta">${f.era}</span><span class="np-role">${f.role}</span></div><div class="lit-credit">无传世画像 · 雕版铭牌</div>`;
@@ -1505,9 +1507,8 @@ function renderTexts(filter,btn,theme) {
   if(filter && filter !== 'all') filtered = filtered.filter(t => t.source === filter);
   if(theme) filtered = filtered.filter(t => t.theme === theme);
   container.innerHTML = filtered.map(t => `
-    <div class="text-card">
+    <div class="text-card" role="button" tabindex="0" aria-haspopup="dialog" onclick="openTextModal(${textData.indexOf(t)})">
       <span class="text-source">${t.source}</span>
-      ${t.theme ? `<span class="card-tag tag-type tag-theme">${t.theme}</span>` : ''}
       <div class="original">${t.original}</div>
       <div class="vernacular">${t.vernacular}</div>
     </div>
@@ -1549,7 +1550,7 @@ function decorateReadherChapters() {
   const h3s = Array.from(root.children).filter(function(el) {
     return el.tagName === 'H3' && el.dataset.cat;
   });
-  h3s.forEach(function(h3, i) {
+  h3s.forEach(function(h3) {
     const nodes = [];
     let el = h3;
     while (el && !(el !== h3 && el.tagName === 'H3')) {
@@ -1561,16 +1562,11 @@ function decorateReadherChapters() {
     sec.dataset.cat = h3.dataset.cat;
     const head = document.createElement('div');
     head.className = 'step-head';
-    const num = document.createElement('span');
-    num.className = 'step-num';
-    num.setAttribute('aria-hidden', 'true');
-    num.textContent = String(i + 1).padStart(2, '0');
     const body = document.createElement('div');
     body.className = 'step-body';
     root.insertBefore(sec, h3);
     h3.removeAttribute('data-cat');
     h3.textContent = h3.textContent.replace(/^[一二三四五六七八九十]+、\s*/, '').trim();
-    head.appendChild(num);
     head.appendChild(h3);
     nodes.slice(1).forEach(function(n) {
       n.removeAttribute('data-cat');
@@ -1605,30 +1601,112 @@ function focusSignalCard(idx, nodeBtn) {
   }
   card.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
-var _breathTimer = null;
+var _breathRAF = null, _breathStart = 0, _breathPlaying = false, _breathEpoch = 0;
+var _breathPhase = -1, _breathSecs = -1, _bw = null, _bc = null;
+var _breathPath = null, _breathPathLen = 0;
+var BREATH_IDLE = '吸 4 秒 → 停 2 秒 → 吐少纳多 6 秒';
+var BREATH_PHASES = [
+  { word: '吸气沉丹田', dur: 4 },
+  { word: '轻停稳气', dur: 2 },
+  { word: '缓缓呼气', dur: 6 }
+];
+function breathReduced() {
+  return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+function breathPhaseAt(t) {
+  if (t < 4) return { i: 0, remain: 4 - t };
+  if (t < 6) return { i: 1, remain: 6 - t };
+  return { i: 2, remain: 12 - t };
+}
+function breathSmooth(x) { return x * x * (3 - 2 * x); }
+function breathProgress(t) {
+  if (t < 4) return breathSmooth(t / 4) * 0.414;
+  if (t < 6) return 0.414 + ((t - 4) / 2) * 0.172;
+  return 0.586 + breathSmooth(Math.min((t - 6) / 6, 1)) * 0.414;
+}
+function breathRoll(el, text) {
+  if (!el || el.textContent === text) return;
+  if (breathReduced()) { el.textContent = text; return; }
+  var out = el.animate(
+    [{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(-70%)', opacity: 0 }],
+    { duration: 140, easing: 'ease-in' }
+  );
+  out.onfinish = function () {
+    el.textContent = text;
+    el.animate(
+      [{ transform: 'translateY(70%)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }],
+      { duration: 220, easing: 'cubic-bezier(.2,.7,.2,1)' }
+    );
+  };
+}
+function breathMovePlayhead(t) {
+  var ph = document.querySelector('.breath-playhead');
+  if (!ph) return;
+  if (!_breathPath) {
+    _breathPath = document.getElementById('breath-wave-path');
+    if (_breathPath) _breathPathLen = _breathPath.getTotalLength();
+  }
+  if (!_breathPath || !_breathPathLen) return;
+  var p = _breathPath.getPointAtLength(_breathPathLen * breathProgress(t));
+  ph.setAttribute('cx', p.x);
+  ph.setAttribute('cy', p.y);
+}
+function breathTick() {
+  if (!_breathPlaying) return;
+  var t = ((performance.now() - _breathStart) / 1000) % 12;
+  breathMovePlayhead(t);
+  var ph = breathPhaseAt(t);
+  if (ph.i !== _breathPhase) {
+    _breathPhase = ph.i;
+    _breathSecs = -1;
+    breathRoll(_bw, BREATH_PHASES[ph.i].word);
+    var sr = document.getElementById('breath-sr-status');
+    if (sr) sr.textContent = '现在：' + BREATH_PHASES[ph.i].word;
+  }
+  var secs = Math.max(1, Math.ceil(ph.remain));
+  if (secs !== _breathSecs) {
+    _breathSecs = secs;
+    breathRoll(_bc, secs + 's');
+  }
+  _breathRAF = requestAnimationFrame(breathTick);
+}
 function toggleBreathGuide(btn) {
   var w = document.getElementById('breath-widget');
   var txt = document.getElementById('breath-phase-text');
   if (!w || !btn) return;
-  var playing = w.classList.toggle('playing');
-  btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-  btn.textContent = playing ? '暂停节律' : '跟随节律';
-  clearInterval(_breathTimer);
-  _breathTimer = null;
-  if (!playing) {
-    if (txt) txt.textContent = '吸 4 秒 → 停 2 秒 → 吐少纳多 6 秒';
+  _breathPlaying = w.classList.toggle('playing');
+  btn.setAttribute('aria-pressed', _breathPlaying ? 'true' : 'false');
+  btn.textContent = _breathPlaying ? '暂停节律' : '跟随节律';
+  cancelAnimationFrame(_breathRAF);
+  _breathRAF = null;
+  var epoch = ++_breathEpoch;
+  _breathPhase = -1;
+  _breathSecs = -1;
+  if (!_breathPlaying) {
+    var srOff = document.getElementById('breath-sr-status');
+    if (srOff) srOff.textContent = '节律已暂停';
+    if (txt) {
+      var restore = function () {
+        if (epoch !== _breathEpoch) return;
+        txt.textContent = BREATH_IDLE;
+        if (!breathReduced()) txt.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+      };
+      if (breathReduced()) restore();
+      else txt.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: 'ease-in' }).onfinish = restore;
+    }
     return;
   }
-  var start = Date.now();
-  function tick() {
-    var s = ((Date.now() - start) / 1000) % 12;
-    if (!txt) return;
-    if (s < 4) txt.textContent = '吸气沉丹田 · ' + Math.ceil(4 - s) + 's';
-    else if (s < 6) txt.textContent = '轻停稳气 · ' + Math.ceil(6 - s) + 's';
-    else txt.textContent = '缓缓呼气 · ' + Math.ceil(12 - s) + 's';
+  if (txt) {
+    txt.innerHTML = '<span class="bp-word">' + BREATH_PHASES[0].word + '</span>'
+      + '<span class="bp-sep">·</span><span class="bp-count">4s</span>';
+    _bw = txt.querySelector('.bp-word');
+    _bc = txt.querySelector('.bp-count');
   }
-  tick();
-  _breathTimer = setInterval(tick, 250);
+  _breathPhase = 0;
+  _breathSecs = 4;
+  _breathStart = performance.now();
+  breathMovePlayhead(0);
+  _breathRAF = requestAnimationFrame(breathTick);
 }
 function renderReadher() {
   const grid = document.getElementById('readher-grid');
@@ -1667,7 +1745,7 @@ function renderReadher() {
 
 // ===== INIT =====
 // ===== SCROLL REVEAL (bidirectional) =====
-var SR_SELECTOR = '.card,.tech-dense-cell,.step-chapter,.health-band,.bayi-cell,.flow-node,.lit-node,.signal-card,.text-card,.freq-selector,.progressive-list,.quick-entry,.herb-master';
+var SR_SELECTOR = '.card,.tech-dense-cell,.step-chapter,.bayi-cell,.lit-node,.signal-card,.text-card,.freq-selector,.progressive-list,.quick-entry,.herb-master';
 var srInObs = null, srOutObs = null, srReady = false, srWillTimers = new WeakMap();
 
 function srNear(el) {
@@ -2226,6 +2304,7 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   renderTechniques('九法');
+  renderTechStarter();
   // Activate 九法 filter chip by default
   const jfChip = document.querySelector('#page-techniques .filter-bar .filter-chip:nth-child(2)');
   if(jfChip){
@@ -2235,13 +2314,16 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   renderFreqSelector();
   renderBayi();
-  decorateHealthBands();
   renderFigures();
   renderTexts('all');
   renderReadher();
   decorateReadherChapters();
   initHerbMasters();
   decorateCards();
+  initFaqCards();
+  initTextCards();
+  updateStepLayout();
+  initHealthToc();
 
   // Mobile back button closes modals
   window.addEventListener('popstate', function(e) {
@@ -2259,7 +2341,8 @@ document.addEventListener('DOMContentLoaded', function() {
   // Delegated click handler: all expand-panel cards open in modal (avoids CSS grid row expansion bug)
   document.addEventListener('click', function(e) {
     const card = e.target.closest('.card');
-    if (!card || !card.querySelector('.expand-panel')) return;
+    if (!card) return;
+    if (!card.querySelector('.expand-panel')) return;
     if (card.hasAttribute('onclick')) return;
     e.stopPropagation();
     const title = card.querySelector('.card-title')?.textContent || '';
