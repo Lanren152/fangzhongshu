@@ -6,7 +6,7 @@ Classical Chinese medicine treated sexual health as part of preventive medicine.
 
 **Why open source?** In both Chinese and English, this knowledge is either vulgarized into listicles or buried in unsearchable scans and out-of-print editions. There is no structured, citable, community-maintained edition that anyone can read, correct, and extend. This project aims to be that edition — every claim traceable to a classical or modern source, every correction reviewable in public.
 
-> **Note** — Educational content on sexual health and classical medicine. Not medical advice. Designed for adult readers; contains classical artwork and non-explicit schematic silhouettes maintained separately (see [Licensing](#licensing)).
+> **Note** — Educational content on sexual health and classical medicine. Not medical advice. Designed for adult readers; contains classical artwork.
 
 ## Online demo
 
@@ -69,14 +69,14 @@ src/
   js/pose-images.js   # empty override slot (licensed images go elsewhere)
   js/pose-images.local.js  # gitignored — local licensed images
 assets/img/art/       # public-domain classical artwork (WebP)
-assets/img/poses/     # see README there — not shipped
+assets/img/poses/     # pose diagram drop-in folder
 build.js              # inlines src/ into dist/index.html
 scripts/extract.js    # one-time migration tool (single-file → src/)
 ```
 
 ## Help wanted: visual assets
 
-This public build ships without the pose illustrations: the original silhouette set came from an unlicensed source and was removed. Text-only technique cards work, but a good diagram is what makes an unfamiliar position legible in two seconds.
+Text-only technique cards work, but a good diagram is what makes an unfamiliar position legible in two seconds.
 
 Anatomical schematic work needs equipment and skills that not everyone has — which is exactly why this is a community ask. If you can contribute any of the following, you are very welcome:
 
@@ -106,7 +106,6 @@ Priority areas:
 | Source code (`build.js`, `src/js/`, `src/css/`) | [MIT](LICENSE) |
 | Text content, translations, editorial writing, design | [CC BY-SA 4.0](LICENSE-CONTENT) |
 | Classical artwork in `assets/img/art/` | Public domain (Wellcome Collection, Wikimedia Commons, 《植物名实图考》); plus five original line drawings, CC BY-SA 4.0 — per-item credits inside the app (“素材出处与许可”) |
-| Pose silhouette images | **Not included.** The source image library carries no license; the app degrades gracefully to text-only. See [assets/img/poses/README.md](assets/img/poses/README.md) |
 
 ## How this was built
 

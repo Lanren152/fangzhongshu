@@ -1,14 +1,9 @@
-# Pose silhouettes — not shipped
+# Pose diagrams
 
-The technique diagrams in this project are stylized silhouettes. The source
-image library they were derived from **carries no license** (all rights
-reserved by default), so they are not included in this repository.
+Technique diagrams are optional: when no silhouette data is present, `poseFor()`
+returns `null` and the technique modal simply shows without a figure.
 
-The app degrades gracefully: when no silhouette data is present, `poseFor()`
-returns `null` and the technique modal simply shows without a figure. The
-public GitHub Pages build runs in this mode.
-
-## If you have licensed images
+## Local licensed images
 
 Put them in `src/js/pose-images.local.js` (gitignored):
 
@@ -26,6 +21,6 @@ Keys must match the `file` values in `POSE_MAP` inside `src/js/app.js`
 node build.js   # local build picks up pose-images.local.js automatically
 ```
 
-Never commit `pose-images.local.js`. If you contribute new diagrams, they must
-be your own work or licensed for redistribution — put them in `assets/img/poses/`
-and wire them through `POSE_IMAGES` with a relative path instead.
+Never commit `pose-images.local.js`. Contributed diagrams must be your own
+work or licensed for redistribution — put them in `assets/img/poses/` and wire
+them through `POSE_IMAGES` with a relative path instead.
