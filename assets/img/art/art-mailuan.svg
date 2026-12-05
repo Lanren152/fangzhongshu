@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320">
+  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Mawangdui Han Lacquer Ear-Cup (汉代漆耳杯 — 盛清酒) -->
+    <!-- Outer elliptical rim -->
+    <ellipse cx="120" cy="128" rx="64" ry="26" stroke-width="2.5"/>
+    <ellipse cx="120" cy="128" rx="54" ry="19" stroke-width="1.4"/>
+    <!-- Left & Right crescent "ears" (双耳) -->
+    <path d="M58 121 C40 118 32 124 34 134 C38 144 52 146 68 143" stroke-width="2.4"/>
+    <path d="M56 126 C44 124 40 128 42 134 C44 139 52 140 62 138" stroke-width="1.1"/>
+    <path d="M182 121 C200 118 208 124 206 134 C202 144 188 146 172 143" stroke-width="2.4"/>
+    <path d="M184 126 C196 124 200 128 198 134 C196 139 188 140 178 138" stroke-width="1.1"/>
+    <!-- Cup bowl & foot -->
+    <path d="M57 133 C62 164 84 182 120 182 C156 182 178 164 183 133" stroke-width="2.5"/>
+    <path d="M84 176 L88 190 C98 195 142 195 152 190 L156 176" stroke-width="2"/>
+    <!-- Cloud scroll lacquer motif inside/on rim (汉代云气纹) -->
+    <path d="M90 128 C98 122 108 124 114 130 C120 136 130 136 136 128 C142 122 148 124 152 128" stroke-width="1.3"/>
+    <path d="M74 156 C88 164 106 168 120 168 C134 168 152 164 166 156" stroke-width="1.2"/>
+    <path d="M84 164 C96 170 110 172 120 172 C130 172 144 170 156 164" stroke-width="1"/>
+    <!-- Gentle steam curls rising from warm wine -->
+    <path d="M100 94 C94 82 106 72 98 58 M120 88 C114 74 126 62 118 46 M140 94 C134 82 146 72 138 58" stroke-width="1.3"/>
+
+    <!-- Whole egg & nest motif below (鲜鸡蛋一枚) -->
+    <path d="M120 210 C102 210 90 232 90 250 C90 268 103 280 120 280 C137 280 150 268 150 250 C150 232 138 210 120 210 Z" stroke-width="2.5"/>
+    <!-- Woodblock stipple & hatch on egg contour -->
+    <path d="M102 228 C98 238 97 250 100 260 M108 220 C104 228 103 238 104 246 M138 234 C142 244 142 256 138 264 M104 270 C114 274 126 274 136 270" stroke-width="1.1"/>
+    <!-- Classical tray shadow arc -->
+    <path d="M62 284 C96 292 144 292 178 284 M78 294 C104 298 136 298 162 294" stroke-width="1.4"/>
+  </g>
+</svg>

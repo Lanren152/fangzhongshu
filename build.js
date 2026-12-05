@@ -8,8 +8,9 @@ const b64 = f => fs.readFileSync(path.join(ROOT, f)).toString('base64');
 let css = read('src/css/main.css');
 css = css.replace(/url\("(\.\.\/assets\/img\/art\/[^"]+)"\)/g, (m, p) => {
   const file = p.replace('../', '');
-  const ext = path.extname(file).slice(1);
-  return 'url("data:image/' + (ext === 'png' ? 'png' : 'webp') + ';base64,' + b64(file) + '")';
+  const ext = path.extname(file).slice(1).toLowerCase();
+  const mime = ext === 'png' ? 'png' : (ext === 'svg' ? 'svg+xml' : 'webp');
+  return 'url("data:image/' + mime + ';base64,' + b64(file) + '")';
 });
 
 let html = read('src/index.html');

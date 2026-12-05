@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320">
+  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Slender fibrous taproot -->
+    <path d="M118 228 C114 256 112 282 116 306 M122 228 C126 254 134 278 146 298 M116 258 C100 272 86 284 74 294 M126 266 C144 274 158 282 170 294" stroke-width="1.8"/>
+
+    <!-- Trailing stems (蔓生茎枝) -->
+    <path d="M118 230 C98 202 82 168 72 132 C62 96 68 62 84 34" stroke-width="2.2"/>
+    <path d="M122 230 C140 198 160 164 170 126 C178 94 170 60 156 36" stroke-width="2.1"/>
+    <path d="M120 228 C122 188 124 146 122 96 C121 68 118 42 116 22" stroke-width="2"/>
+
+    <!-- Odd-pinnate compound leaf rachis + small oval leaflets -->
+    <!-- Left pinnate branch -->
+    <path d="M84 166 C64 156 44 148 26 144" stroke-width="1.5"/>
+    <ellipse cx="70" cy="150" rx="8" ry="4.5" transform="rotate(-24 70 150)" stroke-width="1.5"/>
+    <ellipse cx="66" cy="166" rx="8" ry="4.5" transform="rotate(14 66 166)" stroke-width="1.5"/>
+    <ellipse cx="52" cy="143" rx="8" ry="4.2" transform="rotate(-22 52 143)" stroke-width="1.5"/>
+    <ellipse cx="48" cy="159" rx="8" ry="4.2" transform="rotate(15 48 159)" stroke-width="1.5"/>
+    <ellipse cx="34" cy="138" rx="7.5" ry="4" transform="rotate(-18 34 138)" stroke-width="1.5"/>
+    <ellipse cx="32" cy="153" rx="7.5" ry="4" transform="rotate(18 32 153)" stroke-width="1.5"/>
+    <ellipse cx="20" cy="144" rx="7" ry="4" transform="rotate(-8 20 144)" stroke-width="1.5"/>
+
+    <!-- Right pinnate branch -->
+    <path d="M154 168 C174 158 196 150 214 146" stroke-width="1.5"/>
+    <ellipse cx="168" cy="152" rx="8" ry="4.5" transform="rotate(24 168 152)" stroke-width="1.5"/>
+    <ellipse cx="172" cy="168" rx="8" ry="4.5" transform="rotate(-14 172 168)" stroke-width="1.5"/>
+    <ellipse cx="186" cy="145" rx="8" ry="4.2" transform="rotate(22 186 145)" stroke-width="1.5"/>
+    <ellipse cx="190" cy="161" rx="8" ry="4.2" transform="rotate(-15 190 161)" stroke-width="1.5"/>
+    <ellipse cx="204" cy="140" rx="7.5" ry="4" transform="rotate(18 204 140)" stroke-width="1.5"/>
+    <ellipse cx="206" cy="155" rx="7.5" ry="4" transform="rotate(-18 206 155)" stroke-width="1.5"/>
+    <ellipse cx="220" cy="146" rx="7" ry="4" transform="rotate(8 220 146)" stroke-width="1.5"/>
+
+    <!-- Upper pinnate branch -->
+    <path d="M122 114 C104 102 88 94 74 86" stroke-width="1.4"/>
+    <ellipse cx="106" cy="96" rx="7.5" ry="4" transform="rotate(-28 106 96)" stroke-width="1.4"/>
+    <ellipse cx="102" cy="110" rx="7.5" ry="4" transform="rotate(14 102 110)" stroke-width="1.4"/>
+    <ellipse cx="90" cy="87" rx="7" ry="3.8" transform="rotate(-24 90 87)" stroke-width="1.4"/>
+    <ellipse cx="86" cy="100" rx="7" ry="3.8" transform="rotate(16 86 100)" stroke-width="1.4"/>
+    <ellipse cx="70" cy="84" rx="6.5" ry="3.6" transform="rotate(-20 70 84)" stroke-width="1.4"/>
+
+    <!-- Plump curved 2-chamber seedpods (扁椭圆形双室荚果 — 沙苑子核心特征) -->
+    <path d="M72 114 C56 108 42 114 36 126 C46 132 62 128 72 114 Z" stroke-width="2"/>
+    <path d="M48 122 C56 120 62 117 66 115 M52 115 L52 125" stroke-width="1"/>
+    <path d="M168 112 C184 104 200 110 206 122 C194 128 178 124 168 112 Z" stroke-width="2"/>
+    <path d="M174 114 C182 117 190 119 198 120 M188 112 L188 123" stroke-width="1"/>
+
+    <path d="M124 88 C138 78 152 80 160 90 C148 98 134 96 124 88 Z" stroke-width="1.9"/>
+    <path d="M132 88 C140 89 147 90 154 89" stroke-width="1"/>
+
+    <!-- Papilionaceous flowers at top -->
+    <path d="M84 34 C76 24 80 14 90 14 C98 18 96 28 84 34 Z" stroke-width="1.7"/>
+    <path d="M116 22 C110 12 118 4 126 8 C130 16 124 22 116 22 Z" stroke-width="1.7"/>
+    <path d="M156 36 C152 24 162 16 170 20 C172 28 164 34 156 36 Z" stroke-width="1.7"/>
+  </g>
+</svg>

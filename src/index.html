@@ -27,8 +27,8 @@
     <button class="nav-btn" onclick="showPage('references');closeMobileNav()">文献典籍</button>
   </div>
   <div class="search-wrap" id="search-wrap">
-    <span class="search-icon" aria-hidden="true" onclick="toggleMobileSearch()">⌕</span>
-    <input type="search" class="search-input" id="global-search" placeholder="搜索体位、人物、方剂、术语…" oninput="doSearch(this.value)" onfocus="this.value&&doSearch(this.value)" onblur="setTimeout(()=>{document.getElementById('search-results').classList.remove('show');document.getElementById('search-wrap').classList.remove('expanded');document.getElementById('global-search').setAttribute('aria-expanded','false')},200)" onkeydown="searchKeydown(event)" aria-controls="search-results" aria-autocomplete="list" aria-expanded="false" aria-label="全局搜索">
+    <button type="button" class="search-icon" id="search-toggle-btn" onclick="toggleMobileSearch()" aria-label="展开搜索" aria-expanded="false"><span aria-hidden="true">⌕</span></button>
+    <input type="search" class="search-input" id="global-search" role="combobox" placeholder="搜索体位、人物、方剂、术语…" oninput="doSearch(this.value)" onfocus="this.value&&doSearch(this.value)" onblur="setTimeout(()=>{document.getElementById('search-results').classList.remove('show');document.getElementById('search-wrap').classList.remove('expanded');const stb=document.getElementById('search-toggle-btn');if(stb)stb.setAttribute('aria-expanded','false');document.getElementById('global-search').setAttribute('aria-expanded','false')},200)" onkeydown="searchKeydown(event)" aria-controls="search-results" aria-autocomplete="list" aria-expanded="false" aria-label="全局搜索">
     <div class="search-results" id="search-results" role="listbox" aria-label="搜索结果"></div>
   </div>
   <button class="theme-toggle" onclick="toggleTheme()" aria-label="切换浅色/深色模式" title="切换主题">◐</button>
@@ -47,14 +47,83 @@
   <h2>房中术</h2>
   <p class="hero-sub">——&ensp;天地有开阖，阴阳有施化，人法阴阳随四时。&ensp;——</p>
   <div class="hero-pills">
-    <button class="hero-pill" onclick="showPage('overview', true)"><span class="hp-char">道</span><span class="hp-sep">·</span><span class="hp-label">总览</span></button>
-    <button class="hero-pill" onclick="showPage('readher', true)"><span class="hp-char">法</span><span class="hp-sep">·</span><span class="hp-label">前戏</span></button>
-    <button class="hero-pill" onclick="showPage('techniques', true)"><span class="hp-char">术</span><span class="hp-sep">·</span><span class="hp-label">技法</span></button>
-    <button class="hero-pill" onclick="showPage('health', true)"><span class="hp-char">养</span><span class="hp-sep">·</span><span class="hp-label">养生</span></button>
-    <button class="hero-pill" onclick="showPage('herb', true)"><span class="hp-char">药</span><span class="hp-sep">·</span><span class="hp-label">药石</span></button>
-    <button class="hero-pill" onclick="showPage('references', true)"><span class="hp-char">文</span><span class="hp-sep">·</span><span class="hp-label">文献</span></button>
+    <button type="button" class="hero-pill" onclick="document.getElementById('overview-guide').scrollIntoView({behavior:'smooth'})"><span class="hp-char">道</span><span class="hp-sep">·</span><span class="hp-label">总览</span></button>
+    <button type="button" class="hero-pill" onclick="showPage('readher', true)"><span class="hp-char">法</span><span class="hp-sep">·</span><span class="hp-label">前戏</span></button>
+    <button type="button" class="hero-pill" onclick="showPage('techniques', true)"><span class="hp-char">术</span><span class="hp-sep">·</span><span class="hp-label">技法</span></button>
+    <button type="button" class="hero-pill" onclick="showPage('health', true)"><span class="hp-char">养</span><span class="hp-sep">·</span><span class="hp-label">养生</span></button>
+    <button type="button" class="hero-pill" onclick="showPage('herb', true)"><span class="hp-char">药</span><span class="hp-sep">·</span><span class="hp-label">药石</span></button>
+    <button type="button" class="hero-pill" onclick="showPage('references', true)"><span class="hp-char">文</span><span class="hp-sep">·</span><span class="hp-label">文献</span></button>
   </div>
+  <button type="button" class="hero-scroll-cue" onclick="document.getElementById('overview-guide').scrollIntoView({behavior:'smooth'})">馆藏导览 <span aria-hidden="true">↓</span></button>
 </div>
+
+<section id="overview-guide" class="overview-guide" aria-label="知识总览导图">
+  <div class="og-head">
+    <h3>馆藏总览</h3>
+    <p>把散落在汉唐医籍、马王堆帛书与现代循证研究中的资料收拢为六卷对照看板——先明水火之理，再读身体信号，然后习练技法与导引养生。</p>
+  </div>
+  <div class="og-stats">
+    <button type="button" class="og-stat" onclick="showPage('techniques', true)">
+      <span class="og-stat-num">59</span>
+      <span class="og-stat-title">古今技法图谱</span>
+      <span class="og-stat-desc">九法、八益、三十法与现代体位，支持筛选与并排对比</span>
+    </button>
+    <button type="button" class="og-stat" onclick="showPage('readher', true)">
+      <span class="og-stat-num">5 + G</span>
+      <span class="og-stat-title">唤起信号与前戏</span>
+      <span class="og-stat-desc">气氛、爱抚顺序与四至·九气·五徵·五欲·十动阶梯</span>
+    </button>
+    <button type="button" class="og-stat" onclick="showPage('herb', true)">
+      <span class="og-stat-num">20 + 14 + 7</span>
+      <span class="og-stat-title">古典方剂与现代药</span>
+      <span class="og-stat-desc">汉唐补益方、本草图解与现代循证药物作用通路</span>
+    </button>
+    <button type="button" class="og-stat" onclick="showPage('references', true)">
+      <span class="og-stat-num">12 + 28</span>
+      <span class="og-stat-title">三千年源流典籍</span>
+      <span class="og-stat-desc">黄帝素女至唐宋医家年表与原文白话对照</span>
+    </button>
+  </div>
+
+  <h3 class="og-subhead">四步阅读路线</h3>
+  <div class="og-route">
+    <article class="og-step" id="overview-ch1">
+      <div class="og-step-top"><span class="og-step-num">01</span><span class="card-tag tag-source">Ch1 · 明理</span></div>
+      <h4>先定宗旨：不违四时与阴阳</h4>
+      <p>汉唐医籍把房室视为顺应四时的日常养生——既不放纵耗损，亦反对强行抑郁闭塞。</p>
+      <button type="button" class="btn-mini og-step-btn" onclick="showPage('references', true)">看文献源流 →</button>
+    </article>
+    <article class="og-step" id="overview-ch2">
+      <div class="og-step-top"><span class="og-step-num">02</span><span class="card-tag tag-type">Ch2 / Ch5 · 观象</span></div>
+      <h4>先读信号，再行进入</h4>
+      <p>男方四至、女方九气全备方合；配合气氛营造、经络爱抚与五徵「徐徐」节律。</p>
+      <button type="button" class="btn-mini og-step-btn" onclick="showPage('readher', true)">进入前戏·信号 →</button>
+    </article>
+    <article class="og-step" id="overview-ch3">
+      <div class="og-step-top"><span class="og-step-num">03</span><span class="card-tag tag-attr">Ch3 / Ch6–11 · 御术</span></div>
+      <h4>按体力、深度与体感选式</h4>
+      <p>同一体位背后对应不同的刺激区与体力消耗，可用「并排对比」一次校核三式要领。</p>
+      <button type="button" class="btn-mini og-step-btn" onclick="showPage('techniques', true)">检索技法库 →</button>
+    </article>
+    <article class="og-step" id="overview-ch4">
+      <div class="og-step-top"><span class="og-step-num">04</span><span class="card-tag tag-era">Ch4 / Ch12–13 · 培本</span></div>
+      <h4>五衰预警、丹田呼吸与药石</h4>
+      <p>日练腹式呼吸与导引吐纳，认清古方适应证与现代药物绝对禁忌。</p>
+      <button type="button" class="btn-mini og-step-btn" onclick="showPage('health', true)">看养生处方 →</button>
+    </article>
+  </div>
+
+  <div class="og-lineage" aria-label="核心文献年代谱系">
+    <div class="og-lineage-label">核心典籍脉络</div>
+    <ol class="og-lineage-track">
+      <li><b>前 168 年前</b><span>马王堆帛书《十问》《合阴阳》《养生方》</span></li>
+      <li><b>汉—六朝</b><span>《素女经》《玄女经》《玉房秘诀》</span></li>
+      <li><b>东晋 283–363</b><span>葛洪《抱朴子·释滞》去伪存真</span></li>
+      <li><b>唐 541–700</b><span>孙思邈《千金方》· 洞玄子三十法</span></li>
+      <li><b>公元 984 年</b><span>丹波康赖《医心方·卷廿八》集大成辑佚</span></li>
+    </ol>
+  </div>
+</section>
 
 </div><!-- /page-overview -->
 
@@ -109,11 +178,11 @@
 <div id="readher-foreplay" class="health-section active">
 
 <div class="filter-bar" id="readher-filter" role="tablist" aria-label="内容筛选">
-  <button class="filter-chip active" onclick="filterReadher('all',this)">全部</button>
-  <button class="filter-chip" onclick="filterReadher('atmosphere',this)">气氛</button>
-  <button class="filter-chip" onclick="filterReadher('kiss',this)">接吻</button>
-  <button class="filter-chip" onclick="filterReadher('caress',this)">爱抚</button>
-  <button class="filter-chip" onclick="filterReadher('clit',this)">阴蒂</button>
+  <button class="filter-chip active" role="tab" aria-selected="true" onclick="filterReadher('all',this)">全部</button>
+  <button class="filter-chip" role="tab" aria-selected="false" onclick="filterReadher('atmosphere',this)">气氛</button>
+  <button class="filter-chip" role="tab" aria-selected="false" onclick="filterReadher('kiss',this)">接吻</button>
+  <button class="filter-chip" role="tab" aria-selected="false" onclick="filterReadher('caress',this)">爱抚</button>
+  <button class="filter-chip" role="tab" aria-selected="false" onclick="filterReadher('clit',this)">阴蒂</button>
 </div>
 
 <!-- ====== 第五章 爱抚与前戏 ====== -->
@@ -457,6 +526,27 @@
 <p class="section-desc">古人把性爱中的身体信号整理成了一套完整的观察体系。从男方的准备信号，到女方的九种兴奋层次，到交合中的五徵反馈，到高潮的十种身体语言——层层递进。加上男女沟通的心理密码，理解比技巧更重要。</p>
 
 <h3>信号体系</h3>
+<div class="signal-journey" id="signal-journey" role="region" aria-label="房中唤起五阶信号图谱">
+  <svg class="sj-curve" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="sj-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.35"/>
+        <stop offset="55%" stop-color="var(--accent)" stop-opacity="0.85"/>
+        <stop offset="100%" stop-color="var(--accent2)" stop-opacity="0.95"/>
+      </linearGradient>
+    </defs>
+    <path d="M 40 96 C 170 94, 240 82, 340 68 C 460 52, 560 44, 660 32 C 780 20, 880 14, 960 12" fill="none" stroke="url(#sj-grad)" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 40 96 C 170 94, 240 82, 340 68 C 460 52, 560 44, 660 32 C 780 20, 880 14, 960 12 L 960 118 L 40 118 Z" fill="url(#sj-grad)" fill-opacity="0.06"/>
+    <line x1="40" y1="112" x2="960" y2="112" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  </svg>
+  <div class="sj-nodes">
+    <button type="button" class="sj-node" onclick="focusSignalCard(0,this)"><span class="sj-step">一</span><span class="sj-name">四至</span><span class="sj-sub">怒→大→坚→热</span></button>
+    <button type="button" class="sj-node" onclick="focusSignalCard(1,this)"><span class="sj-step">二</span><span class="sj-name">九气</span><span class="sj-sub">准备九重信号</span></button>
+    <button type="button" class="sj-node" onclick="focusSignalCard(2,this)"><span class="sj-step">三</span><span class="sj-name">五徵</span><span class="sj-sub">五个「徐徐」节奏</span></button>
+    <button type="button" class="sj-node" onclick="focusSignalCard(3,this)"><span class="sj-step">四</span><span class="sj-name">五欲</span><span class="sj-sub">屏息→僵直响应</span></button>
+    <button type="button" class="sj-node" onclick="focusSignalCard(4,this)"><span class="sj-step">五</span><span class="sj-name">十动</span><span class="sj-sub">高潮十种肢体语</span></button>
+  </div>
+</div>
 <div class="card-grid cols3" id="readher-grid" data-cat="signals" role="region" aria-label="信号体系">
 </div>
 
@@ -527,16 +617,17 @@
 
 <!-- 十动不泄 -->
 <h3>十动不泄：忍一次蓄一次</h3>
-<div class="signal-card" onclick="this.classList.toggle('open')">
-  <div class="signal-header">
+<div class="signal-card">
+  <button type="button" class="signal-header" aria-expanded="false" onclick="toggleSignalCard(this)">
     <span class="signal-num signal-num-accent3">动</span>
-    <div class="signal-info">
-      <div class="s-title">十动阶梯表</div>
-      <div class="s-hint">黄帝问素女：想射精但忍住不射，有什么好处？点击展开完整阶梯。</div>
-    </div>
-  </div>
+    <span class="signal-info">
+      <span class="s-title">十动阶梯表</span>
+      <span class="s-hint">黄帝问素女：想射精但忍住不射，有什么好处？点击展开完整阶梯。</span>
+    </span>
+    <span class="signal-toggle-label" aria-hidden="true"><span class="stl-text">展开</span><span class="stl-arrow">▸</span></span>
+  </button>
   <div class="signal-table-wrap">
-    <div class="signal-table-inner">
+    <div class="signal-table-inner" tabindex="0" role="region" aria-label="十动阶梯表（可横向滚动）">
       <table class="signal-table">
         <thead><tr><th>动</th><th>名称</th><th>身体变化</th><th>核心逻辑</th></tr></thead>
         <tbody>
@@ -558,16 +649,46 @@
 
 <!-- 腹式呼吸 -->
 <h3>腹式呼吸五步法</h3>
-<div class="signal-card" onclick="this.classList.toggle('open')">
-  <div class="signal-header">
-    <span class="signal-num signal-num-accent4">息</span>
-    <div class="signal-info">
-      <div class="s-title">腹式呼吸操作表</div>
-      <div class="s-hint">仰卧或盘坐，鼻吸气沉入丹田，吐少纳多。每天 20-30 分钟，坚持两三周见效。点击展开五步详解。</div>
+<div class="breath-widget" id="breath-widget" role="region" aria-label="丹田腹式呼吸节律图">
+  <div class="breath-visual">
+    <svg class="breath-wave" viewBox="0 0 360 110" aria-hidden="true">
+      <line x1="16" y1="90" x2="344" y2="90" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+      <path d="M 16 86 C 58 86, 86 24, 130 24 L 188 24 C 236 24, 276 86, 344 86" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M 16 86 C 58 86, 86 24, 130 24 L 188 24 C 236 24, 276 86, 344 86 L 344 90 L 16 90 Z" fill="var(--accent)" fill-opacity="0.08"/>
+      <circle cx="130" cy="24" r="3.5" fill="var(--accent)"/>
+      <circle cx="188" cy="24" r="3.5" fill="var(--accent2)"/>
+      <text x="64" y="106" font-size="14" fill="var(--text3)" text-anchor="middle">鼻吸 4s</text>
+      <text x="159" y="16" font-size="14" fill="var(--accent)" text-anchor="middle">停顿 2s</text>
+      <text x="274" y="106" font-size="14" fill="var(--text3)" text-anchor="middle">缓呼 6s</text>
+    </svg>
+    <div class="breath-orb-wrap" aria-hidden="true">
+      <svg class="breath-orb-svg" viewBox="0 0 84 84">
+        <circle cx="42" cy="42" r="34" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle class="breath-orb-ring" cx="42" cy="42" r="22" fill="var(--accent-a12)" stroke="var(--accent)" stroke-width="1.5"/>
+        <circle cx="42" cy="42" r="5" fill="var(--accent)"/>
+      </svg>
     </div>
   </div>
+  <div class="breath-meta">
+    <div class="breath-title-row">
+      <span class="breath-badge">12 秒一息</span>
+      <span class="breath-phase" id="breath-phase-text">吸 4 秒 → 停 2 秒 → 吐少纳多 6 秒</span>
+    </div>
+    <p class="breath-caption">小腹微鼓靠气「撑」起，胸部保持放松，每天练习 20–30 分钟同步锻炼盆底肌律动。</p>
+    <button type="button" class="btn-mini breath-toggle-btn" aria-pressed="false" onclick="toggleBreathGuide(this)">跟随节律</button>
+  </div>
+</div>
+<div class="signal-card">
+  <button type="button" class="signal-header" aria-expanded="false" onclick="toggleSignalCard(this)">
+    <span class="signal-num signal-num-accent4">息</span>
+    <span class="signal-info">
+      <span class="s-title">腹式呼吸操作表</span>
+      <span class="s-hint">仰卧或盘坐，鼻吸气沉入丹田，吐少纳多。每天 20-30 分钟，坚持两三周见效。点击展开五步详解。</span>
+    </span>
+    <span class="signal-toggle-label" aria-hidden="true"><span class="stl-text">展开</span><span class="stl-arrow">▸</span></span>
+  </button>
   <div class="signal-table-wrap">
-    <div class="signal-table-inner">
+    <div class="signal-table-inner" tabindex="0" role="region" aria-label="腹式呼吸操作表（可横向滚动）">
       <table class="signal-table">
         <thead><tr><th>步骤</th><th>名称</th><th>操作要领</th><th>关键细节</th></tr></thead>
         <tbody>
@@ -1139,7 +1260,7 @@
 <!-- TAB 2: 古文引文 -->
 <div id="ref-texts" class="health-section">
 <p class="section-desc">全书古文引文，按出处检索。左侧为原文，右侧为白话解读。</p>
-<div class="filter-bar" id="text-source-filter" role="tablist" aria-label="按出处筛选"></div>
+<div class="filter-bar" id="text-source-filter" role="group" aria-label="按出处与主题筛选"></div>
 <div id="texts-container"></div>
 </div>
 
@@ -1156,6 +1277,8 @@
       <li><b>《素女经》书影</b> · Wikimedia Commons（Virgin Girl Classic）· Public domain · <a href="https://commons.wikimedia.org/wiki/File:Virgin_Girl_Classic.jpg" target="_blank" rel="noopener">来源</a></li>
       <li><b>《大乐赋》书影</b> · Wikimedia Commons（Dalefu）· Public domain · <a href="https://commons.wikimedia.org/wiki/File:Dalefu.jpg" target="_blank" rel="noopener">来源</a></li>
       <li><b>《植物名实图考》药材图（14 味）</b> · 吴其濬 · 1848 · Public domain</li>
+      <li><b>补图本草与方剂木刻风线描（5 味：地黄、鹿角、桂枝、沙苑蒺藜、麦卵）</b> · 依《植物名实图考》线描风格重绘矢量蒙版 · CC BY-SA 4.0</li>
+      <li><b>现代药物化学结构与通路图（7 项）</b> · 内联 SVG 示意图 · CC BY-SA 4.0</li>
     </ul>
   </div>
 </details>
@@ -1195,16 +1318,17 @@
 
 <div class="filterable-group herb-season-group" data-tags="pingbu">
 
-<div class="signal-card mb-4" onclick="this.classList.toggle('open')">
-  <div class="signal-header">
+<div class="signal-card mb-4">
+  <button type="button" class="signal-header" aria-expanded="false" onclick="toggleSignalCard(this)">
     <span class="signal-num signal-num-accent4">季</span>
-    <div class="signal-info">
-      <div class="s-title">素女方·四季补益七首</div>
-      <div class="s-hint">《外台秘要》卷十七引《素女经》，以茯苓为主药，按四季分方。点击展开完整对比。</div>
-    </div>
-  </div>
+    <span class="signal-info">
+      <span class="s-title">素女方·四季补益七首</span>
+      <span class="s-hint">《外台秘要》卷十七引《素女经》，以茯苓为主药，按四季分方。点击展开完整对比。</span>
+    </span>
+    <span class="signal-toggle-label" aria-hidden="true"><span class="stl-text">展开</span><span class="stl-arrow">▸</span></span>
+  </button>
   <div class="signal-table-wrap">
-    <div class="signal-table-inner">
+    <div class="signal-table-inner" tabindex="0" role="region" aria-label="素女方四季补益对比表（可横向滚动）">
       <table class="signal-table">
         <thead><tr><th>季节</th><th>方名</th><th>君药</th><th>核心配伍</th><th>功效要点</th></tr></thead>
         <tbody>

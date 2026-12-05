@@ -2,6 +2,10 @@
 // ===== NAVIGATION =====
 const pageScroll = {};
 function showPage(pageName, resetScroll) {
+  if (_breathTimer && pageName !== 'health') {
+    var bt = document.querySelector('#breath-widget .breath-toggle-btn');
+    if (bt && bt.getAttribute('aria-pressed') === 'true') toggleBreathGuide(bt);
+  }
   const _curPage = document.querySelector('.page.active');
   if (_curPage && _curPage.id !== 'page-' + pageName) pageScroll[_curPage.id.replace('page-','')] = window.scrollY;
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -79,8 +83,14 @@ function closeMobileNav() {
 function toggleMobileSearch() {
   var wrap = document.getElementById('search-wrap');
   var input = document.getElementById('global-search');
-  wrap.classList.toggle('expanded');
-  if (wrap.classList.contains('expanded')) { input.focus(); }
+  var btn = document.getElementById('search-toggle-btn');
+  if (window.innerWidth > 768) {
+    if (input) input.focus();
+    return;
+  }
+  var open = wrap.classList.toggle('expanded');
+  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open && input) input.focus();
 }
 function switchHealthTab(tab, btn) {
   document.querySelectorAll('#page-health .health-section').forEach(s => s.classList.remove('active'));
@@ -104,8 +114,11 @@ function switchReferencesTab(tab, btn) {
   if (sec) { srScan(sec); srSync(sec); }
 }
 function filterReadher(cat, btn) {
-  document.querySelectorAll('#readher-filter .filter-chip').forEach(c => c.classList.remove('active'));
-  btn.classList.add('active');
+  document.querySelectorAll('#readher-filter .filter-chip').forEach(function(c) {
+    var on = c === btn;
+    c.classList.toggle('active', on);
+    c.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
   var section = document.getElementById('readher-foreplay');
   var currentH = section.offsetHeight;
   section.style.minHeight = currentH + 'px';
@@ -496,80 +509,77 @@ function renderTechniques(filter, skipStagger) {
   const techTagData = function(t) {
     const tagItems = [];
     if (t.source !== '现代') tagItems.push({ text: t.source, cls: 'tag-source' });
+    else tagItems.push({ text: '现代', cls: 'tag-source' });
     if (t.type) tagItems.push({ text: t.type, cls: 'tag-type' });
-    if (t.animal) tagItems.push({ text: t.animal, cls: 'tag-free' });
-    (t.tags || []).forEach(function(tg) { tagItems.push({ text: tg, cls: 'tag-free' }); });
     const seenTags = new Set();
     const uniqueTags = tagItems.filter(function(x) {
       if (!x.text || seenTags.has(x.text)) return false;
       seenTags.add(x.text);
       return true;
-    });
-    const visibleTags = uniqueTags.slice(0, 3);
-    const extraCount = uniqueTags.length - visibleTags.length;
-    const html = visibleTags.map(function(x) {
+    }).slice(0, 2);
+    const html = uniqueTags.map(function(x) {
       return '<span class="card-tag ' + x.cls + '">' + x.text + '</span>';
-    }).join('') + (extraCount > 0
-      ? '<span class="card-tag tag-free tag-more" title="' + uniqueTags.slice(3).map(function(x) { return x.text; }).join('、') + '">+' + extraCount + '</span>'
-      : '');
+    }).join('');
     return { html: html, unique: uniqueTags };
   };
   const compareBtn = function(t) {
     const label = compareSlots.includes(t.id) ? '取消' : '对比';
-    return '<button class="btn-mini" onclick="event.stopPropagation();toggleCompare(\'' + t.id + '\',this)">' + label + '</button>';
+    return '<button type="button" class="btn-mini" onclick="event.stopPropagation();toggleCompare(\'' + t.id + '\',this)">' + label + '</button>';
   };
-  const depthDots = function(n, filledCls) {
+  const depthDots = function(n) {
     const k = Math.round(n);
     return '<b>' + '●'.repeat(k) + '</b>' + '○'.repeat(5-k);
+  };
+  const meterBars = function(label, val) {
+    const k = Math.round(val);
+    let bars = '';
+    for (let i = 1; i <= 5; i++) bars += '<i class="' + (i <= k ? 'on' : '') + '"></i>';
+    return '<span class="tech-meter" aria-label="' + label + ' ' + k + ' 分（满分 5）"><span class="tm-label">' + label + '</span><span class="tm-bars" aria-hidden="true">' + bars + '</span></span>';
   };
   const cardHTML = function(t) {
     const gi = techniques.indexOf(t);
     const tagsHtml = techTagData(t).html;
-    const depthStars = '●'.repeat(Math.round(t.depth)) + '○'.repeat(5-Math.round(t.depth));
-    const clitStars = '●'.repeat(Math.round(t.clit)) + '○'.repeat(5-Math.round(t.clit));
     return `
-    <div class="card tech-card" role="button" tabindex="0" id="tech-${gi}" data-source="${t.source}" onclick="openTechModal('${t.id}', this)">
+    <article class="card tech-card" id="tech-${gi}" data-source="${t.source}">
       <div class="tech-card-head">
         <div class="card-tags">${tagsHtml}</div>
         ${compareBtn(t)}
       </div>
-      <div class="card-title">${t.name}</div>
-      <div class="card-subtitle">深度 ${depthStars} &nbsp; 阴蒂 ${clitStars} &nbsp; 体力 ${t.energy}</div>
+      <button type="button" class="card-title card-title-btn" onclick="openTechModal('${t.id}', this)">${t.name}</button>
+      <div class="tech-metrics">${meterBars('深度', t.depth)}${meterBars('阴蒂', t.clit)}<span class="tech-meter"><span class="tm-label">体力</span><b>${t.energy}</b></span></div>
       <div class="card-body">${t.desc}</div>
-    </div>`;
+    </article>`;
   };
   const featuredHTML = function(t) {
     const gi = techniques.indexOf(t);
     const tagsHtml = techTagData(t).html;
-    const depthStars = '●'.repeat(Math.round(t.depth)) + '○'.repeat(5-Math.round(t.depth));
-    const clitStars = '●'.repeat(Math.round(t.clit)) + '○'.repeat(5-Math.round(t.clit));
     const pose = poseFor(t.id);
     const art = pose
       ? `<div class="tech-art tech-art-photo"><img class="ta-img" src="${pose.src}" alt="${t.name}姿势示意"></div>`
       : '';
     return `
-    <div class="card tech-card tech-featured" role="button" tabindex="0" id="tech-${gi}" data-source="${t.source}" onclick="openTechModal('${t.id}', this)">
+    <article class="card tech-card tech-featured" id="tech-${gi}" data-source="${t.source}">
       ${art}
       <div class="tech-featured-body">
         <div class="tech-card-head"><div class="card-tags">${tagsHtml}</div>${compareBtn(t)}</div>
-        <div class="card-title">${t.name}</div>
-        <div class="card-subtitle">深度 ${depthStars} &nbsp; 阴蒂 ${clitStars} &nbsp; 体力 ${t.energy}</div>
+        <button type="button" class="card-title card-title-btn" onclick="openTechModal('${t.id}', this)">${t.name}</button>
+        <div class="tech-metrics">${meterBars('深度', t.depth)}${meterBars('阴蒂', t.clit)}<span class="tech-meter"><span class="tm-label">体力</span><b>${t.energy}</b></span></div>
         <div class="card-body">${t.desc}</div>
       </div>
-    </div>`;
+    </article>`;
   };
   const denseHTML = function(t) {
     const gi = techniques.indexOf(t);
     const tag = (t.tags && t.tags[0]) || t.type || t.source;
     const cmpLabel = compareSlots.includes(t.id) ? '取消' : '对比';
     return `
-    <div class="tech-dense-cell" role="button" tabindex="0" id="tech-${gi}" data-source="${t.source}" onclick="openTechModal('${t.id}', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTechModal('${t.id}', this)}">
-      <button class="td-cmp" onclick="event.stopPropagation();toggleCompare('${t.id}',this)">${cmpLabel}</button>
-      <div class="td-name">${t.name}</div>
+    <article class="tech-dense-cell" id="tech-${gi}" data-source="${t.source}">
+      <button type="button" class="td-cmp" onclick="event.stopPropagation();toggleCompare('${t.id}',this)">${cmpLabel}</button>
+      <button type="button" class="td-name-btn" onclick="openTechModal('${t.id}', this)">${t.name}</button>
       <div class="td-type">${t.type || t.source}</div>
       <div class="td-dots">深 ${depthDots(t.depth)} 阴 ${depthDots(t.clit)}</div>
       <span class="td-tag">${tag}</span>
-    </div>`;
+    </article>`;
   };
   const buildGroup = function(k, items) {
     const feat = items.find(function(t) { return t.featured; }) || items[0];
@@ -633,20 +643,16 @@ function renderTechniques(filter, skipStagger) {
     filtered.forEach((t,i) => {
       const ds = '●'.repeat(Math.round(t.depth)) + '○'.repeat(5-Math.round(t.depth));
       const cs = '●'.repeat(Math.round(t.clit)) + '○'.repeat(5-Math.round(t.clit));
-      listHTML += `<div class="tech-list-item" onclick="openTechModal('${t.id}', this)">
+      listHTML += `<button type="button" class="tech-list-item" onclick="openTechModal('${t.id}', this)">
         <span class="tech-list-name">${t.name}</span>
         <span class="tech-list-source">${t.source}</span>
         <span class="hide-mob tech-list-metric">${ds}</span>
         <span class="hide-mob tech-list-metric">${cs}</span>
         <span class="tech-list-metric">${t.energy}</span>
-      </div>`;
+      </button>`;
     });
     listHTML += '</div>';
     listEl.innerHTML = listHTML || '<p class="empty-note">没有匹配的体位</p>';
-    listEl.querySelectorAll('.tech-list-item').forEach(function(item) {
-      if (!item.hasAttribute('tabindex')) item.setAttribute('tabindex', '0');
-      if (!item.hasAttribute('role')) item.setAttribute('role', 'button');
-    });
     // Stagger list item animation
     if (!skipStagger) {
       listEl.querySelectorAll('.tech-list-item').forEach(function(item, i) {
@@ -1251,12 +1257,15 @@ const freqData = {
 function renderFreqSelector() {
   const ages = ['20','30','40','50','60','70'];
   const sel = document.getElementById('freq-age-selector');
-  sel.innerHTML = ages.map(a => `<button class="freq-age-btn" onclick="showFreq('${a}',this)">${a}岁</button>`).join('');
+  sel.innerHTML = ages.map(a => `<button type="button" role="tab" aria-selected="false" class="freq-age-btn" onclick="showFreq('${a}',this)">${a}岁</button>`).join('');
   sel.querySelector('.freq-age-btn').click();
 }
 function showFreq(age,btn) {
-  document.querySelectorAll('.freq-age-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+  document.querySelectorAll('.freq-age-btn').forEach(function(b) {
+    var on = b === btn;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
   const d = freqData[age];
   document.getElementById('freq-display').innerHTML = `
     <div class="freq-version"><h5>素女经（强档/弱档）</h5><div class="freq-value">${d.sunv.strong}</div><div class="freq-note">弱者 ${d.sunv.weak}</div></div>
@@ -1405,19 +1414,29 @@ const figures = [
   {name:'王真',sortYear:120,axis:'约120',era:'东汉',role:'百岁驻颜者',related:'Ch1,Ch12',desc:'年近百岁，面色红润光泽望之不到五十。秘诀是长期练习胎息法和胎食法。',story:'王真代表了第二个维度：驻颜。他的胎息法能练到面容比实际年龄年轻一半。胎食法是不吃谷物只吞舌下唾液——听着玄乎，但唾液中的表皮生长因子和免疫球蛋白确有生理活性。'},
   {name:'郝孟节',sortYear:180,axis:'约180',era:'东汉',role:'百日不食者',related:'Ch1,Ch12',desc:'嘴里常含一枚大枣，坐定时气息停止身体不动。不吃不喝维持百日不动，形如死人。曹操拜他为众方士总监督。',story:'郝孟节代表了第三个维度：辟谷。百日不食基本可断定夸张，但折射出古人观念——房中术修炼到极致，可以超越凡人生理限制。不食、不眠、不泄，三大标志。'}
 ];
+function jumpFromChapter(page, ch) {
+  showPage(page, true);
+  if (page === 'overview') {
+    setTimeout(function() {
+      var target = document.getElementById('overview-' + (ch || '').toLowerCase()) || document.getElementById('overview-guide');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  }
+}
 function renderFigures() {
   const chMap = {1:'overview',2:'overview',3:'overview',4:'overview',5:'readher',6:'techniques',7:'techniques',8:'techniques',9:'techniques',10:'techniques',11:'techniques',12:'health',13:'health',14:'references',15:'references',16:'references'};
   const sorted = figures.slice().sort((a, b) => a.sortYear - b.sortYear);
+  const frameSvg = '<svg class="np-frame-svg" viewBox="0 0 140 200" preserveAspectRatio="none" aria-hidden="true"><rect x="4" y="4" width="132" height="192" fill="none" stroke="var(--accent)" stroke-width="1"/><path d="M4 18 H18 V4 M122 4 V18 H136 M4 182 H18 V196 M122 196 V182 H136" fill="none" stroke="var(--accent)" stroke-width="1.4"/></svg>';
   document.getElementById('figures-grid').innerHTML = sorted.map((f, i) => {
     const relatedTags = f.related ? f.related.split(',').map(r => {
       const ch = r.trim();
       const num = parseInt(ch.replace('Ch',''));
       const page = chMap[num] || 'overview';
-      return `<span class="card-tag tag-source tag-link" onclick="event.stopPropagation();showPage('${page}')">${ch}</span>`;
+      return `<button type="button" class="card-tag tag-source tag-link" onclick="jumpFromChapter('${page}','${ch}')">${ch}</button>`;
     }).join('') : '';
     const art = f.art
       ? `<div class="lit-art art-${f.art}" role="img" aria-label="${f.name}画像"></div><div class="lit-credit">${f.caption}</div>`
-      : `<div class="lit-art lit-nameplate" role="img" aria-label="${f.name}文字铭牌"><span class="np-name">${f.name}</span><span class="np-meta">${f.era}</span><span class="np-role">${f.role}</span></div><div class="lit-credit">无传世画像 · 文字铭牌</div>`;
+      : `<div class="lit-art lit-nameplate" role="img" aria-label="${f.name}雕版文字铭牌">${frameSvg}<span class="np-seal" aria-hidden="true">传</span><span class="np-name">${f.name}</span><span class="np-meta">${f.era}</span><span class="np-role">${f.role}</span></div><div class="lit-credit">无传世画像 · 雕版铭牌</div>`;
     return `
     <article class="lit-node ${i % 2 ? 'right' : 'left'}">
       <div class="lit-mid"><span class="lit-dot" aria-hidden="true"></span><span class="lit-year">${f.axis || f.era}</span></div>
@@ -1471,10 +1490,17 @@ const textThemes = ['阴阳','控精','体位','养生','择偶','禁忌'];
 function renderTexts(filter,btn,theme) {
   const container = document.getElementById('texts-container');
   const sourceFilter = document.getElementById('text-source-filter');
-  sourceFilter.innerHTML = `<button class="filter-chip ${!filter||filter==='all'&&!theme?'active':''}" onclick="renderTexts('all',this)">全部</button>` +
-    textSources.map(s => `<button class="filter-chip ${filter===s&&!theme?'active':''}" onclick="renderTexts('${s}',this)">${s}</button>`).join('') +
-    `<span class="text-sep">|</span>` +
-    textThemes.map(t => `<button class="filter-chip ${theme===t?'active':''}" onclick="renderTexts(null,this,'${t}')">${t}</button>`).join('');
+  const allOn = (!filter || filter === 'all') && !theme;
+  sourceFilter.innerHTML = `<button type="button" aria-pressed="${allOn}" class="filter-chip ${allOn?'active':''}" onclick="renderTexts('all',this)">全部</button>` +
+    textSources.map(s => {
+      const on = filter === s && !theme;
+      return `<button type="button" aria-pressed="${on}" class="filter-chip ${on?'active':''}" onclick="renderTexts('${s}',this)">${s}</button>`;
+    }).join('') +
+    `<span class="text-sep" aria-hidden="true">|</span>` +
+    textThemes.map(t => {
+      const on = theme === t;
+      return `<button type="button" aria-pressed="${on}" class="filter-chip ${on?'active':''}" onclick="renderTexts(null,this,'${t}')">${t}</button>`;
+    }).join('');
   let filtered = textData;
   if(filter && filter !== 'all') filtered = filtered.filter(t => t.source === filter);
   if(theme) filtered = filtered.filter(t => t.theme === theme);
@@ -1556,14 +1582,62 @@ function decorateReadherChapters() {
   });
   srScan(root);
 }
+function toggleSignalCard(btn) {
+  if (!btn) return;
+  var card = btn.closest('.signal-card');
+  if (!card) return;
+  var isOpen = card.classList.toggle('open');
+  btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  var lbl = btn.querySelector('.stl-text');
+  if (lbl) lbl.textContent = isOpen ? '收起' : '展开';
+}
+function focusSignalCard(idx, nodeBtn) {
+  document.querySelectorAll('#signal-journey .sj-node').forEach(function(b) {
+    var on = b === nodeBtn;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  var card = document.getElementById('signal-card-' + idx);
+  if (!card) return;
+  if (!card.classList.contains('open')) {
+    var hdr = card.querySelector('.signal-header');
+    toggleSignalCard(hdr);
+  }
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+var _breathTimer = null;
+function toggleBreathGuide(btn) {
+  var w = document.getElementById('breath-widget');
+  var txt = document.getElementById('breath-phase-text');
+  if (!w || !btn) return;
+  var playing = w.classList.toggle('playing');
+  btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+  btn.textContent = playing ? '暂停节律' : '跟随节律';
+  clearInterval(_breathTimer);
+  _breathTimer = null;
+  if (!playing) {
+    if (txt) txt.textContent = '吸 4 秒 → 停 2 秒 → 吐少纳多 6 秒';
+    return;
+  }
+  var start = Date.now();
+  function tick() {
+    var s = ((Date.now() - start) / 1000) % 12;
+    if (!txt) return;
+    if (s < 4) txt.textContent = '吸气沉丹田 · ' + Math.ceil(4 - s) + 's';
+    else if (s < 6) txt.textContent = '轻停稳气 · ' + Math.ceil(6 - s) + 's';
+    else txt.textContent = '缓缓呼气 · ' + Math.ceil(12 - s) + 's';
+  }
+  tick();
+  _breathTimer = setInterval(tick, 250);
+}
 function renderReadher() {
   const grid = document.getElementById('readher-grid');
   if (!grid) return;
-  grid.innerHTML = readherSignals.map(function(s) {
+  grid.innerHTML = readherSignals.map(function(s, idx) {
     var isTable = s.cols && s.rows;
     var tableHTML;
     if (isTable) {
-      tableHTML = '<div class="signal-table-wrap"><div class="signal-table-inner"><table class="signal-table"><thead><tr>'
+      tableHTML = '<div class="signal-table-wrap"><div class="signal-table-inner" tabindex="0" role="region" aria-label="' + s.title + '（可横向滚动）"><table class="signal-table"><thead><tr>'
         + s.cols.map(function(c) { return '<th>' + c + '</th>'; }).join('')
         + '</tr></thead><tbody>'
         + s.rows.map(function(r, ri) {
@@ -1575,16 +1649,17 @@ function renderReadher() {
         + (s.extra ? '<p class="bayi-note">' + s.extra + '</p>' : '')
         + '</div></div>';
     } else {
-      tableHTML = '<div class="signal-table-wrap"><div class="signal-table-inner">'
+      tableHTML = '<div class="signal-table-wrap"><div class="signal-table-inner" tabindex="0" role="region" aria-label="' + s.title + '（可横向滚动）">'
         + '<div class="bayi-detail">'
         + (s.detail || '') + '</div></div></div>';
     }
-    return '<div class="signal-card" onclick="this.classList.toggle(\'open\')">'
-      + '<div class="signal-header"><span class="signal-num">' + s.num + '</span>'
-      + '<div class="signal-info"><div class="s-title">' + s.title + '</div>'
-      + '<div class="s-hint">' + s.hint + '</div>'
-      + (s.desc ? '<div class="bayi-label">' + s.desc + '</div>' : '')
-      + '</div></div>'
+    return '<div class="signal-card" id="signal-card-' + idx + '">'
+      + '<button type="button" class="signal-header" aria-expanded="false" onclick="toggleSignalCard(this)">'
+      + '<span class="signal-num">' + s.num + '</span>'
+      + '<span class="signal-info"><span class="s-title">' + s.title + '</span>'
+      + '<span class="s-hint">' + s.hint + '</span>'
+      + (s.desc ? '<span class="bayi-label">' + s.desc + '</span>' : '')
+      + '</span><span class="signal-toggle-label" aria-hidden="true"><span class="stl-text">展开</span><span class="stl-arrow">▸</span></span></button>'
       + tableHTML + '</div>';
   }).join('');
   srScan(grid);
@@ -1701,8 +1776,61 @@ var HERB_ART = {
   '淫羊藿':'yinyanghuo','肉苁蓉':'roucongrong','菟丝子':'tusizi','枸杞子':'gouqizi',
   '巴戟天':'bajitian','鹿茸':'lurong','杜仲':'duzhong','蛇床子':'shechuangzi',
   '锁阳':'suoyang','仙茅':'xianmao','韭菜子':'jiucaizi','覆盆子':'fupenzi',
-  '五味子':'wuweizi','黄精':'huangjing'
+  '五味子':'wuweizi','黄精':'huangjing',
+  '地黄':'dihuang','鹿角':'lujiao','桂枝':'guizhi','沙苑蒺藜':'shayuanzi','鸡卵清酒':'mailuan'
 };
+var HERB_WOODCUT_ORIG = {
+  yinyanghuo:1, roucongrong:1, tusizi:1, gouqizi:1, bajitian:1, lurong:1, duzhong:1,
+  shechuangzi:1, suoyang:1, xianmao:1, jiucaizi:1, fupenzi:1, wuweizi:1, huangjing:1
+};
+var HERB_JUN_ALIASES = [
+  { re: /^(大怀熟地|熟地黄|干地黄|生地黄|熟地|地黄)/, name: '地黄', key: 'dihuang' },
+  { re: /^(鹿角胶|鹿角)/, name: '鹿角', key: 'lujiao' },
+  { re: /^(桂枝|肉桂)/, name: '桂枝', key: 'guizhi' },
+  { re: /^(沙苑蒺藜|沙苑子)/, name: '沙苑蒺藜', key: 'shayuanzi' },
+  { re: /^(鲜鸡蛋|鸡蛋|卵)/, name: '鸡卵清酒', key: 'mailuan' }
+];
+var MODERN_DRUG_DIAGRAMS = [
+  {
+    match: '西地那非',
+    caption: '分子骨架示意图（C22H30N6O4S · PDE5 抑制剂）',
+    svg: '<svg viewBox="0 0 220 250" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="64,70 90,55 116,70 116,100 90,115 64,100"/><polygon points="64,70 40,80 42,106 64,100"/><line x1="87" y1="55" x2="87" y2="36"/><line x1="93" y1="55" x2="93" y2="36"/><line x1="116" y1="85" x2="144" y2="85"/><polygon points="144,70 170,55 196,70 196,100 170,115 144,100"/><circle cx="170" cy="85" r="14" stroke-dasharray="4 3" opacity="0.65"/><line x1="170" y1="115" x2="170" y2="124"/><line x1="170" y1="140" x2="170" y2="149"/><polygon points="148,162 170,149 192,162 192,188 170,201 148,188"/><line x1="144" y1="70" x2="132" y2="48"/><line x1="170" y1="149" x2="194" y2="139"/></g><g fill="var(--text2)" font-size="13" font-family="var(--font-body)" text-anchor="middle"><text x="90" y="29">O</text><text x="170" y="137">SO2</text><text x="170" y="216">N-CH3</text><text x="110" y="234" fill="var(--accent)" font-weight="600">Sildenafil · cGMP 保活</text><text x="110" y="249" font-size="12" fill="var(--text3)">起效 30–60 分 · 避免与硝酸酯联用</text></g></svg>'
+  },
+  {
+    match: '他达拉非',
+    caption: '分子骨架示意图（C22H19N3O4 · 半衰期 ~17.5h）',
+    svg: '<svg viewBox="0 0 220 250" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="32,76 56,62 80,76 80,104 56,118 32,104"/><polygon points="80,76 104,68 118,90 104,112 80,104"/><polygon points="118,90 142,76 164,90 164,118 142,132 118,118"/><line x1="142" y1="132" x2="142" y2="156"/><polygon points="118,166 142,156 166,166 166,192 142,202 118,192"/><polygon points="166,170 188,162 196,179 188,196 166,188"/></g><g fill="var(--text2)" font-size="13" font-family="var(--font-body)" text-anchor="middle"><text x="142" y="114">N-CH3</text><text x="142" y="66">O</text><text x="182" y="183">O2</text><text x="110" y="226" fill="var(--accent)" font-weight="600">Tadalafil · 36 小时窗</text><text x="110" y="244" font-size="12" fill="var(--text3)">不受高脂餐影响 · 兼治 BPH</text></g></svg>'
+  },
+  {
+    match: '伐地那非',
+    caption: '分子骨架示意图（C23H32N6O4S · 高亲和 PDE5i）',
+    svg: '<svg viewBox="0 0 220 250" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="62,68 88,54 114,68 114,98 88,112 62,98"/><polygon points="62,68 38,80 42,104 62,98"/><line x1="85" y1="54" x2="85" y2="35"/><line x1="91" y1="54" x2="91" y2="35"/><line x1="114" y1="83" x2="142" y2="83"/><polygon points="142,68 168,54 194,68 194,98 168,112 142,98"/><line x1="168" y1="112" x2="168" y2="122"/><line x1="168" y1="138" x2="168" y2="148"/><polygon points="146,161 168,148 190,161 190,187 168,200 146,187"/><line x1="190" y1="187" x2="205" y2="197"/></g><g fill="var(--text2)" font-size="13" font-family="var(--font-body)" text-anchor="middle"><text x="88" y="27">N / O</text><text x="168" y="135">SO2</text><text x="168" y="215">Et-N</text><text x="110" y="233" fill="var(--accent)" font-weight="600">Vardenafil · 25 分起效</text><text x="110" y="248" font-size="12" fill="var(--text3)">警示：禁与延长 QTc 药联用</text></g></svg>'
+  },
+  {
+    match: '达泊西汀',
+    caption: '分子骨架与 5-HT 再摄取抑制示意（C21H23NO）',
+    svg: '<svg viewBox="0 0 220 250" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="32,82 56,68 80,82 80,110 56,124 32,110"/><polygon points="80,82 104,68 128,82 128,110 104,124 80,110"/><line x1="104" y1="68" x2="116" y2="52"/><line x1="132" y1="48" x2="152" y2="58"/><line x1="152" y1="58" x2="178" y2="58"/><line x1="152" y1="58" x2="152" y2="130"/><polygon points="126,144 152,130 178,144 178,172 152,186 126,172"/></g><g fill="var(--text2)" font-size="13" font-family="var(--font-body)" text-anchor="middle"><text x="124" y="48">O</text><text x="182" y="48">N(CH3)2</text><text x="110" y="226" fill="var(--accent)" font-weight="600">Dapoxetine · 短效 SSRI</text><text x="110" y="244" font-size="12" fill="var(--text3)">性前 1–3h 按需 · 无停药综合征</text></g></svg>'
+  },
+  {
+    match: '局部麻醉剂',
+    caption: '利多卡因（C14H22N2O）与 Na+ 通道阻滞示意',
+    svg: '<svg viewBox="0 0 220 250" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="44,62 70,48 96,62 96,90 70,104 44,90"/><line x1="96" y1="76" x2="128" y2="76"/><line x1="128" y1="76" x2="146" y2="56"/><line x1="146" y1="56" x2="176" y2="56"/><line x1="176" y1="56" x2="192" y2="76"/><rect x="34" y="132" width="152" height="44" rx="8" stroke="var(--border-light)"/><line x1="110" y1="120" x2="110" y2="188" stroke-dasharray="3 3"/><circle cx="110" cy="154" r="14" stroke="var(--accent2)" fill="var(--accent2-a12)"/></g><g fill="var(--text2)" font-size="13" font-family="var(--font-body)" text-anchor="middle"><text x="110" y="159" fill="var(--accent2)" font-weight="700">Na+ ×</text><text x="122" y="96">NH-CO</text><text x="110" y="226" fill="var(--accent)" font-weight="600">神经阈值抬升 · 延缓射精</text><text x="110" y="244" font-size="12" fill="var(--text3)">建议涂后 15 分清洗保护伴侣</text></g></svg>'
+  },
+  {
+    match: '睾酮',
+    caption: '内源雄激素甾体四环核心（C19H28O2）',
+    svg: '<svg viewBox="0 0 220 250" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="34,132 58,118 82,132 82,160 58,174 34,160"/><polygon points="82,132 106,118 130,132 130,160 106,174 82,160"/><polygon points="106,90 130,76 154,90 154,118 130,132 106,118"/><polygon points="154,90 180,82 192,104 176,124 154,118"/><line x1="34" y1="160" x2="22" y2="168"/><line x1="180" y1="82" x2="192" y2="62"/><line x1="106" y1="118" x2="106" y2="96" stroke-width="1.4"/><line x1="154" y1="90" x2="154" y2="68" stroke-width="1.4"/></g><g fill="var(--text2)" font-size="13" font-family="var(--font-body)" text-anchor="middle"><text x="20" y="182">O=</text><text x="196" y="56">-OH</text><text x="110" y="226" fill="var(--accent)" font-weight="600">Testosterone · 严格限适应症</text><text x="110" y="244" font-size="12" fill="var(--text3)">有生育需求者禁用外源睾酮</text></g></svg>'
+  },
+  {
+    match: '营养',
+    caption: '一氧化氮通路与循证分级示意（L-精氨酸等）',
+    svg: '<svg viewBox="0 0 220 250" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="28" width="152" height="32" rx="6" fill="var(--accent-a5)"/><line x1="110" y1="60" x2="110" y2="84"/><polyline points="105,78 110,84 115,78"/><rect x="44" y="86" width="132" height="32" rx="6" stroke="var(--accent4)"/><line x1="110" y1="118" x2="110" y2="142"/><polyline points="105,136 110,142 115,136"/><rect x="34" y="144" width="152" height="36" rx="6" fill="var(--accent4-a12)" stroke="var(--accent4)"/></g><g fill="var(--text)" font-size="13" font-family="var(--font-body)" text-anchor="middle"><text x="110" y="49">L-精氨酸 (底物)</text><text x="110" y="107">eNOS 酶 → 释放 NO</text><text x="110" y="167">cGMP ↑ · 海绵体舒张</text><text x="110" y="226" fill="var(--accent)" font-weight="600">B 级有信号 · D 级缺证据</text><text x="110" y="244" font-size="12" fill="var(--text3)">禁止与西地那非同时叠加</text></g></svg>'
+  }
+];
+function getModernDiagram(title) {
+  return MODERN_DRUG_DIAGRAMS.find(function(d) { return (title || '').indexOf(d.match) >= 0; }) || MODERN_DRUG_DIAGRAMS[0];
+}
+var MODERN_MINI_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><polygon points="12,3 19.5,7.5 19.5,16.5 12,21 4.5,16.5 4.5,7.5"/><circle cx="12" cy="12" r="3"/></svg>';
 var HERB_GROUPS = {
   formula:[['yang','补肾壮阳'],['sejing','固精涩精'],['pingbu','平补五脏'],['yin','滋阴']],
   herb:[['补阳','补阳'],['滋阴','滋阴'],['平补','平补'],['收涩','收涩']],
@@ -1718,9 +1846,14 @@ function herbArtKey(name) {
   return hit ? HERB_ART[hit] : '';
 }
 function herbJun(comp) {
-  var first = (comp || '').split(/[、，,；;]/)[0] || '';
+  var first = (comp || '').split(/[、，,；;]/)[0].trim() || '';
   var name = Object.keys(HERB_ART).find(function (k) { return first.indexOf(k) === 0; });
-  return name ? {name:name, key:HERB_ART[name]} : null;
+  if (name) return {name:name, key:HERB_ART[name]};
+  var alias = HERB_JUN_ALIASES.find(function (a) { return a.re.test(first); });
+  return alias ? {name:alias.name, key:alias.key} : null;
+}
+function herbArtSourceNote(artKey) {
+  return HERB_WOODCUT_ORIG[artKey] ? '图源《植物名实图考》Public domain' : '本草木刻风线描示意 · CC BY-SA 4.0';
 }
 function herbFields(card) {
   var out = [];
@@ -1762,12 +1895,15 @@ function herbParseTab(tab) {
 }
 function herbIndexItem(tab, it) {
   var jun = tab === 'formula' ? herbJun(it.comp) : null;
-  var art = tab === 'formula' ? (jun ? jun.key : '') : herbArtKey(it.title);
+  var art = tab === 'formula' ? (jun ? jun.key : '') : (tab === 'herb' ? herbArtKey(it.title) : '');
   var meta = tab === 'formula'
     ? it.tag
     : (tab === 'herb' ? (it.tag + (it.subtitle ? ' · ' + it.subtitle.split('·')[0].trim() : '')) : it.tag);
+  var thumb = tab === 'modern'
+    ? '<span class="hi-thumb-svg" aria-hidden="true">' + MODERN_MINI_SVG + '</span>'
+    : (art ? '<span class="hi-thumb art-' + art + '" aria-hidden="true"></span>' : '<span class="hi-thumb-plate" aria-hidden="true">' + it.title.charAt(0) + '</span>');
   return '<button type="button" class="hi-item' + (herbState[tab].active === it.key ? ' active' : '') + '" data-key="' + it.key + '" onclick="selectHerb(\'' + tab + '\',\'' + it.key + '\')">' +
-    (art ? '<span class="hi-thumb art-' + art + '" aria-hidden="true"></span>' : '<span class="hi-thumb-plate" aria-hidden="true">' + it.title.charAt(0) + '</span>') +
+    thumb +
     '<span class="hi-name">' + it.title + '<span class="hi-meta">' + meta + '</span></span>' +
     '<span class="hi-count">' + (tab === 'formula' && it.comp ? it.comp.split(/[、，,；;]/).filter(Boolean).length + '味' : '') + '</span>' +
   '</button>';
@@ -1811,8 +1947,8 @@ function herbRenderDetail(tab, it) {
     var jun = junInfo ? junInfo.name : '';
     var junKey = junInfo ? junInfo.key : '';
     var art = junKey
-      ? '<div class="hd-art formula art-' + junKey + '" role="img" aria-label="' + jun + '药材图"></div><div class="hd-caption formula">君药：' + jun + ' · 图源《植物名实图考》Public domain</div>'
-      : '<div class="hd-art hd-artplate formula"><b>' + it.title + '</b><span>原方无对应药材图</span></div><div class="hd-caption formula">图源《植物名实图考》Public domain</div>';
+      ? '<div class="hd-art formula art-' + junKey + '" role="img" aria-label="' + jun + '药材图"></div><div class="hd-caption formula">君药：' + jun + ' · ' + herbArtSourceNote(junKey) + '</div>'
+      : '<div class="hd-art hd-artplate formula"><b>' + it.title + '</b><span>原方无对应药材图</span></div><div class="hd-caption formula">木刻风本草示意</div>';
     return '<article class="hd-card"><div class="hd-head"><h3 class="hd-title">' + it.title + '</h3>' + herbTagHtml(it) + '</div>' +
       '<p class="hd-lead">' + it.body + '</p>' +
       '<div class="hd-layout formula"><div>' + art + '</div><div class="hd-fields">' + fields + '</div></div>' +
@@ -1822,7 +1958,7 @@ function herbRenderDetail(tab, it) {
   if (tab === 'herb') {
     var key = herbArtKey(it.title);
     var art2 = key
-      ? '<div class="hd-art art-' + key + '" role="img" aria-label="' + it.title + '药材图"></div><div class="hd-caption">图源：《植物名实图考》· Public domain</div>'
+      ? '<div class="hd-art art-' + key + '" role="img" aria-label="' + it.title + '药材图"></div><div class="hd-caption">' + herbArtSourceNote(key) + '</div>'
       : '<div class="hd-art hd-artplate"><b>' + it.title + '</b><span>暂无木刻</span></div><div class="hd-caption">图源：《植物名实图考》· Public domain</div>';
     return '<article class="hd-card"><div class="hd-head"><h3 class="hd-title">' + it.title + '</h3>' + herbTagHtml(it) + '</div>' +
       (it.subtitle ? '<div class="hd-sub">' + it.subtitle + '</div>' : '') +
@@ -1830,9 +1966,10 @@ function herbRenderDetail(tab, it) {
       '<div class="hd-layout"><div>' + art2 + '</div><div class="hd-fields">' + fields + '</div></div>' +
     '</article>';
   }
+  var mod = getModernDiagram(it.title);
   return '<article class="hd-card"><div class="hd-head"><h3 class="hd-title">' + it.title + '</h3>' + herbTagHtml(it) + '</div>' +
     '<p class="hd-lead">' + it.body + '</p>' +
-    '<div class="hd-layout single"><div class="hd-fields">' + fields + '</div></div>' +
+    '<div class="hd-layout formula"><div><div class="modern-svg-wrap" role="img" aria-label="' + it.title + mod.caption + '">' + mod.svg + '</div><div class="hd-caption formula">' + mod.caption + '</div></div><div class="hd-fields">' + fields + '</div></div>' +
   '</article>';
 }
 function selectHerb(tab, key, scroll) {
@@ -2069,22 +2206,16 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Keyboard accessibility for clickable/expandable cards and signal cards
   function decorateCards(root) {
-    (root || document).querySelectorAll('.card, .signal-card').forEach(el => {
-      const interactive = el.classList.contains('signal-card') || el.hasAttribute('onclick') || el.querySelector('.expand-panel');
+    (root || document).querySelectorAll('.card').forEach(el => {
+      if (el.classList.contains('tech-card') || el.classList.contains('tech-dense-cell')) return;
+      const interactive = el.hasAttribute('onclick') || el.querySelector('.expand-panel');
       if (!interactive) return;
       if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
       if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
-      if (el.classList.contains('signal-card')) {
-        el.setAttribute('aria-expanded', el.classList.contains('open') ? 'true' : 'false');
-      }
     });
   }
   window.decorateCards = decorateCards;
   decorateCards();
-  document.addEventListener('click', function(e) {
-    const sc = e.target.closest('.signal-card');
-    if (sc) sc.setAttribute('aria-expanded', sc.classList.contains('open') ? 'true' : 'false');
-  });
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Enter' || e.key === ' ') {
       const el = e.target;
