@@ -1,11 +1,13 @@
 # Pose diagrams
 
-Technique diagrams are optional: when no silhouette data is present, `poseFor()`
-returns `null` and the technique modal simply shows without a figure.
+A bundled set of 26 schematic silhouettes ships in `src/js/pose-images.js`
+(CC BY-SA 4.0, drawn by Jamal for this project). `POSE_MAP` in `src/js/app.js`
+maps every technique to one of them; some are exact matches, others are reused
+as approximate references.
 
-## Local licensed images
+## Local overrides
 
-Put them in `src/js/pose-images.local.js` (gitignored):
+Put additional or replacement images in `src/js/pose-images.local.js` (gitignored):
 
 ```js
 window.__POSE_IMAGES_LOCAL__ = {
@@ -14,13 +16,19 @@ window.__POSE_IMAGES_LOCAL__ = {
 };
 ```
 
-Keys must match the `file` values in `POSE_MAP` inside `src/js/app.js`
-(21 keys, e.g. `classic`, `sidekick`, `rider`, `lotus_blossom`). Then:
+Keys must match the `file` values in `POSE_MAP` (e.g. `classic`, `sidekick`,
+`rider`, `lotus_blossom`). Locally defined keys override the bundled ones. Then:
 
 ```bash
 node build.js   # local build picks up pose-images.local.js automatically
 ```
 
-Never commit `pose-images.local.js`. Contributed diagrams must be your own
-work or licensed for redistribution — put them in `assets/img/poses/` and wire
-them through `POSE_IMAGES` with a relative path instead.
+Never commit `pose-images.local.js`.
+
+## Contributing new diagrams
+
+Contributed diagrams must be your own work or licensed for redistribution
+(CC BY-SA 4.0 compatible). SVG, WebP or PNG that match the design tokens in
+`src/css/main.css`. Wire them through `POSE_MAP` / `POSE_IMAGES` with a new key
+and open an Issue first for a full set, so style can be agreed before anyone
+draws dozens of diagrams.

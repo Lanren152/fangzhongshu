@@ -23,7 +23,7 @@ Live: **https://Lanren152.github.io/fangzhongshu/** (GitHub Pages, auto-deployed
 | ![Technique library](assets/screenshots/techniques.jpg) | ![Six-step foreplay route, two-up rows](assets/screenshots/foreplay-steps.jpg) |
 | ![Three pitfalls, three-up cards](assets/screenshots/foreplay-warn.jpg) | ![Breathing rhythm widget](assets/screenshots/health-breath.jpg) |
 | ![Materia medica](assets/screenshots/herb.jpg) | ![Classical quotations, aligned two-column grid](assets/screenshots/references-texts.jpg) |
-| ![FAQ cards opening the shared modal](assets/screenshots/faq.jpg) | |
+| ![FAQ cards opening the shared modal](assets/screenshots/faq.jpg) | ![Technique modal with a pose silhouette](assets/screenshots/technique-pose.jpg) |
 
 ## What's inside
 
@@ -66,8 +66,8 @@ src/
   index.html          # markup + inlined editorial content
   css/main.css        # design tokens, layout, components
   js/app.js           # data (techniques, herbs, texts) + behavior
-  js/pose-images.js   # empty override slot (licensed images go elsewhere)
-  js/pose-images.local.js  # gitignored — local licensed images
+  js/pose-images.js   # bundled pose silhouettes (26, CC BY-SA 4.0)
+  js/pose-images.local.js  # gitignored — local licensed images override the bundled set
 assets/img/art/       # public-domain classical artwork (WebP)
 assets/img/poses/     # pose diagram drop-in folder
 build.js              # inlines src/ into dist/index.html
@@ -80,7 +80,7 @@ Text-only technique cards work, but a good diagram is what makes an unfamiliar p
 
 Anatomical schematic work needs equipment and skills that not everyone has — which is exactly why this is a community ask. If you can contribute any of the following, you are very welcome:
 
-- **Pose diagrams** — schematic silhouettes or line drawings for the 59 techniques. Abstract and neutral, an anatomy aid rather than an explicit image.
+- **Pose diagrams** — 26 schematic silhouettes are already bundled and cover every technique entry (some reused as approximate matches). Clearer, pose-specific redraws are welcome. Abstract and neutral, an anatomy aid rather than an explicit image.
 - **Classical-style illustrations** — ink-line or woodblock-flavored drawings of herbs, figures, and scenes that match the existing public-domain artwork.
 - **Data visualizations** — the classical signal systems (四至, 九气, 五徵, 五欲, 十动) are plain tables today. Body maps, timelines, and interactive diagrams would carry them better.
 - **Accessibility variants** — high-contrast versions, reduced-motion stills, alt-text review.
@@ -106,6 +106,7 @@ Priority areas:
 | Source code (`build.js`, `src/js/`, `src/css/`) | [MIT](LICENSE) |
 | Text content, translations, editorial writing, design | [CC BY-SA 4.0](LICENSE-CONTENT) |
 | Classical artwork in `assets/img/art/` | Public domain (Wellcome Collection, Wikimedia Commons, 《植物名实图考》); plus five original line drawings, CC BY-SA 4.0 — per-item credits inside the app (“素材出处与许可”) |
+| Pose silhouettes in `src/js/pose-images.js` | Original illustrations by Jamal, commissioned for this project | CC BY-SA 4.0 |
 
 ## How this was built
 

@@ -23,7 +23,7 @@
 | ![技法库](assets/screenshots/techniques.jpg) | ![前戏六步，两列排布](assets/screenshots/foreplay-steps.jpg) |
 | ![三个坑，三列卡片](assets/screenshots/foreplay-warn.jpg) | ![呼吸节律](assets/screenshots/health-breath.jpg) |
 | ![药石辅义](assets/screenshots/herb.jpg) | ![古文引文，双列对齐](assets/screenshots/references-texts.jpg) |
-| ![常见问题，双列卡片进统一模态框](assets/screenshots/faq.jpg) | |
+| ![常见问题，双列卡片进统一模态框](assets/screenshots/faq.jpg) | ![技法详情，体位剪影示意](assets/screenshots/technique-pose.jpg) |
 
 ## 内容
 
@@ -52,7 +52,7 @@ npm run build        # 生成 dist/index.html（单文件）
 
 解剖示意需要设备和技能，不是每个人都具备——所以这是一件该由社区一起完成的事。如果你能贡献以下任何一类，非常欢迎：
 
-- **体位示意图** —— 59 条技法的抽象剪影或线描。取向中性、解剖示意，不是露骨图片。
+- **体位示意图** —— 已内置 26 幅抽象剪影，覆盖全部技法条目（部分为近似示意）。欢迎更贴合的逐式重绘。取向中性、解剖示意，不是露骨图片。
 - **古典风格插画** —— 与现有公有领域古画风格一致的线描、木刻风药材、人物与场景。
 - **数据可视化** —— 四至、九气、五徵、五欲、十动目前是普通表格；人体图、时间轴、交互式图表会更有表现力。
 - **无障碍变体** —— 高对比度版本、减动效静态图、图片替代文本审校。
@@ -78,6 +78,7 @@ npm run build        # 生成 dist/index.html（单文件）
 | 源代码 | [MIT](LICENSE) |
 | 文本内容、翻译、编辑写作、设计 | [CC BY-SA 4.0](LICENSE-CONTENT) |
 | `assets/img/art/` 的古画 | 公有领域（Wellcome Collection、Wikimedia Commons、《植物名实图考》）；另含 5 幅本项目原创白描（CC BY-SA 4.0）——逐项署名见应用内「素材出处与许可」 |
+| `src/js/pose-images.js` 的体位剪影 | Jamal 为项目委托绘制 | CC BY-SA 4.0 |
 
 ## 构建方式说明
 
