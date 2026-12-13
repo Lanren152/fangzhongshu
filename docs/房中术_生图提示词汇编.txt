@@ -1,0 +1,176 @@
+房中术看板 · 生图提示词汇编
+整理时间：2026-12-13
+用途：汇总本窗口试验过的全部提示词写法，按体位分组，每条标注模型、参数与实测结果。
+公共参数：1024×768 / 步数 28–32 / Z-Image CFG 0 / FLUX CFG 3.5。
+公共负向（仅 SDXL 系有效，FLUX 不吃负向）：
+  photo, realistic, 3d render, low-poly, polygonal facets, outline, line art, sketch, detailed face,
+  facial features, clothing, furniture, bed, floor line, shadows, gradient background, text, watermark,
+  signature, logo, extra limbs, deformed, abstract blob, single merged mass
+
+【结论汇总】
+1. 提示词必须保留完整风格块和色号；删掉色号会变灰片（A 组实测）。
+2. 骨架能钉构图，但强度要低：0.45–0.55 兼顾形体与构图，0.8 以上压出重影。
+3. 纯提示词只对"两人不贴身"的姿势有效（马摇蹄可用），贴身姿势会吞掉一个人（强骨）。
+4. 模型对比：FLUX 形体最好但姿势服从一般；Z-Image 姿势服从较好但形体糊；SDXL 全面落后。
+5. Gemini 原格式（长描述 + 编号人物 + 色号）是唯一稳定能出两个人的写法。
+
+======================================================================
+
+【猿搏（九法）yuanbo】
+----------------------------------------------------------------------
+(1) 自由描述（无固定格式）｜中文短｜配骨架
+    模型：Z-Image Turbo + ControlNet（粗骨架）
+    参数：控制网 0.75 / seed 1000
+    实测：早期版本，骨架太粗，出两人半身像，失败
+    提示词：
+扁平无描边的矢量剪影插画，两个人物全身侧视图，平滑连续的渐变色块，纯白背景，没有描边、没有内部线条、没有五官、没有地面、没有阴影、没有家具、没有文字。女方是淡黄油色到杏金色的渐变，男方是深靛紫经暖梅褐到浅褐的渐变。
+
+(2) Gemini 原格式（含垫图措辞）｜英文长｜配骨架
+    模型：Z-Image Turbo + ControlNet 0.75（细骨架）
+    参数：控制网 0.75 / seed 1000
+    实测：四版写法对比：A 最佳，D 最差
+    提示词：
+Minimalist flat lineless smooth-gradient vector art illustration on a pure solid white background (#FFFFFF), horizontal 4:3 composition with generous white margins, strictly matching the clean silhouette aesthetic of the attached reference images. Side-profile abstract modern-dance reclining duet of two human silhouettes formed by smooth solid continuous color-gradient vector shapes—zero internal detail lines, zero black outlines, zero facial features, no floor line, no bed or furniture, no shadows, no text or watermarks. 1) Left: a long-haired woman silhouette (pale butter-yellow #fff5a4 to warm apricot-gold #f4c887 gradient, wavy hair cascading smoothly behind) lies on her back with her hips lifted slightly, both legs raised high and forward with smooth uninterrupted vector silhouette edges across thighs, knees and calves. 2) Right: a short-haired man silhouette (deep indigo-purple #2b224c through muted plum-brown #6e4c53 to warm taupe-brown #9a7164 gradient) kneels upright close behind her facing left, her calves resting cleanly over his shoulders and his hands supporting her thighs and waist, maintaining clear brightness separation between the two silhouettes.
+
+(3) 结构化人物 + 色号｜英文长｜配骨架
+    模型：Z-Image Turbo + ControlNet 0.75（细骨架）
+    参数：控制网 0.75 / seed 1000
+    实测：四版写法对比：A 最佳，D 最差
+    提示词：
+Minimalist flat lineless smooth-gradient vector art illustration, pure solid white background (#FFFFFF), horizontal 4:3 composition. Side-profile abstract modern-dance reclining duet of two full-length human silhouettes formed by smooth solid continuous color-gradient vector shapes—zero internal detail lines, zero black outlines, zero facial features, no floor line, no bed, no furniture, no shadows, no text. 1) Left: a long-haired woman in a pale butter-yellow #fff5a4 to warm apricot-gold #f4c887 gradient lies on her back, hips lifted, both legs raised high and forward, smooth uninterrupted edges along thighs, knees and calves. 2) Right: a short-haired man in a deep indigo-purple #2b224c through plum-brown #6e4c53 to warm taupe-brown #9a7164 gradient kneels upright behind her facing left, her calves over his shoulders, hands supporting her thighs. Both figures complete from head to toe, entire bodies inside the frame, generous white margins around them.
+
+(4) 结构化人物 + 色号｜中文中｜配骨架
+    模型：Z-Image Turbo + ControlNet 0.75（细骨架）
+    参数：控制网 0.75 / seed 1000
+    实测：四版写法对比：A 最佳，D 最差
+    提示词：
+极简扁平无描边平滑渐变矢量插画，纯白背景 #FFFFFF，横版 4:3，大量留白，画面里只有两个人物的完整全身剪影，头到脚都在画内，没有内部线条、没有黑色描边、没有五官、没有地面线、没有床和家具、没有阴影、没有文字。1）左边：长发女性剪影，淡黄油色 #fff5a4 到暖杏金色 #f4c887 渐变，仰躺，臀部微微抬起，双腿向前高高举起，大腿、膝盖、小腿的轮廓连续平滑。2）右边：短发男性剪影，深靛紫 #2b224c 经暖梅褐 #6e4c53 到浅褐 #9a7164 渐变，跪在她身后偏右，面朝左，女方小腿干净地搭在他双肩上，双手扶住她的大腿和腰，两人明度区分清楚。
+
+(5) 自由描述（无固定格式）｜英文中｜配骨架
+    模型：Z-Image Turbo + ControlNet 0.75（细骨架）
+    参数：控制网 0.75 / seed 1000
+    实测：四版写法对比：A 最佳，D 最差
+    提示词：
+Flat lineless vector silhouette illustration, pure white background, two full-body figures, 4:3. A long-haired woman in a pale butter-yellow to apricot-gold gradient lies on her back with hips lifted and both legs raised high over the shoulders of a short-haired man in a deep indigo-purple to plum-brown gradient who kneels upright behind her. No outlines, no internal lines, no facial features, no floor, no shadows, no furniture, no text. Both bodies complete from head to toe.
+
+(6) 结构化人物 + 色号｜中文长｜配骨架
+    模型：Z-Image Turbo + ControlNet 0.8
+    参数：控制网 0.8 / seed 1000
+    实测：三体位×三写法；马摇蹄 A 可用，强骨 A 失败
+    提示词：
+Minimalist flat lineless smooth-gradient vector art illustration on a pure solid white background (#FFFFFF), horizontal 4:3 composition with generous white margins, strictly matching the clean silhouette aesthetic of the reference illustrations. Side-profile abstract modern-dance duet of exactly two human silhouettes formed by smooth solid continuous color-gradient vector shapes—zero internal detail lines, zero black outlines, zero facial features, no floor line, no bed or furniture, no shadows, no text or watermarks. 1) Left: a long-haired woman silhouette (pale butter-yellow #fff5a4 to warm apricot-gold #f4c887 gradient, wavy hair cascading behind) lies on her back, her hips and lower back lifted clear off the ground (尻背俱举), both legs carried high and forward resting over the man's two shoulders, smooth uninterrupted edges along thighs, knees and calves. 2) Right: a short-haired man silhouette (deep indigo-purple #2b224c through muted plum-brown #6e4c53 to warm taupe-brown #9a7164 gradient) kneels upright close behind her facing left, her calves draped over both his shoulders, his hands steadying her waist and upper thighs, torso leaning in, clear brightness separation between both bodies. Both figures complete from head to toe, entirely inside the frame.
+
+(7) 结构化人物 + 色号｜中文中｜配骨架
+    模型：Z-Image Turbo + ControlNet 0.8
+    参数：控制网 0.8 / seed 1000
+    实测：三体位×三写法；马摇蹄 A 可用，强骨 A 失败
+    提示词：
+极简扁平无描边平滑渐变矢量插画，纯白背景 #FFFFFF，横版 4:3，四周大量留白，气质严格对齐参考插画的干净剪影。画面里只有两个人物的完整全身剪影，由平滑连续的颜色渐变块构成：没有内部线条、没有黑色描边、没有五官、没有地面线、没有床和家具、没有阴影、没有文字水印。1）左边：长发女性剪影，淡黄油色 #fff5a4 到暖杏金色 #f4c887 渐变，波浪长发向后垂落，仰面躺下，臀部与后腰整体抬离地面，双腿向前高高举起，稳稳担在男人的双肩上，大腿、膝盖、小腿轮廓连续平滑。2）右边：短发男性剪影，深靛紫 #2b224c 经暖梅褐 #6e4c53 到浅褐 #9a7164 渐变，跪在她身后偏右，面朝左，女方小腿搭在他两肩之上，他双手扶住她的腰和大腿，上身微微前倾，两人明度区分清楚。两个人从头到脚都在画内。
+
+(8) 精简风格句（无色号）｜英文中｜配骨架
+    模型：Z-Image Turbo + ControlNet 0.8
+    参数：控制网 0.8 / seed 1000
+    实测：三体位×三写法；马摇蹄 A 可用，强骨 A 失败
+    提示词：
+Flat lineless vector silhouettes, pure white background, 4:3, two full bodies head to toe. A long-haired woman in pale butter-yellow to apricot-gold gradient lies on her back with hips lifted, both legs raised over the shoulders of a short-haired man in indigo-purple to plum-brown gradient who kneels upright behind her, hands on her waist and thighs. No outlines, no internal lines, no faces, no floor, no shadows, no furniture, no text.
+
+(9) 自由描述（无固定格式）｜英文长｜配骨架
+    模型：Chroma（纯提示词）
+    参数：步数 30 / CFG 4 / seed 1000
+    实测：Chroma 分词器损坏，未跑成
+    提示词：
+Minimalist flat lineless smooth-gradient vector art illustration on a pure solid white background, horizontal 4:3 composition, strictly the clean silhouette aesthetic of a modern vector poster. Side-profile abstract duet of exactly two human silhouettes formed by smooth solid continuous color gradients — zero internal detail lines, zero black outlines, zero facial features, no floor line, no furniture, no shadows, no text. 1) Left: a long-haired woman silhouette in a pale butter-yellow to warm apricot-gold gradient lies on her back, hips and lower back lifted clear off the ground, both legs raised high and forward resting over the man's two shoulders. 2) Right: a short-haired man silhouette in a deep indigo-purple through plum-brown to warm taupe-brown gradient kneels upright close behind her facing left, her calves draped over both his shoulders, his hands steadying her waist and thighs, leaning in. Both bodies complete from head to toe and entirely inside the frame, with clear brightness separation where they overlap.
+
+(10) 动作分解（短句、无风格块）｜英文中｜配骨架
+    模型：FLUX + ControlNet 0.5（简化提示词）
+    参数：控制网 0.5 / 步数 28 / CFG 3.5 / seed 1000
+    实测：去掉色号后变灰片+重影，失败
+    提示词：
+Flat lineless vector silhouettes, smooth gradient fills on a pure solid white background, two full bodies head to toe, faceless blank heads with no profile, no outlines, no internal lines, no floor, no shadows, no furniture, no text. She lies flat on her back with her head at the left edge, hips lifted clear off the ground, both knees bent upward, both calves resting on his two shoulders. He kneels upright behind her hips with a vertical torso, facing left, his hands on her waist.
+
+(11) 动作分解（短句、无风格块）｜英文中｜配骨架
+    模型：FLUX（纯提示词·动作分解）
+    参数：步数 28 / CFG 3.5 / seed 1000
+    实测：男方消失、出现描边裸体，失败
+    提示词：
+Flat lineless vector silhouettes, smooth gradient fills on a pure solid white background, two full bodies head to toe, faceless blank heads with no profile, no outlines, no internal lines, no floor, no shadows, no furniture, no text. She lies on her back, head at the left edge, hips lifted. Her two calves rest on his two shoulders. He kneels behind her hips, back straight up, both hands on her waist. Side view.
+
+
+【固精（八益）bayi_gujing】
+----------------------------------------------------------------------
+(1) 自由描述（无固定格式）｜中文短｜配骨架
+    模型：Z-Image Turbo + ControlNet（粗骨架）
+    参数：控制网 0.75 / seed 1001
+    实测：早期版本，骨架太粗，出两人半身像，失败
+    提示词：
+扁平无描边的矢量剪影插画，两个人物面对面侧卧，全身侧视图，平滑连续的渐变色块，纯白背景，没有描边、没有内部线条、没有五官、没有地面、没有阴影、没有家具、没有文字。女方是淡黄油色到杏金色的渐变，男方是深靛紫经暖梅褐到浅褐的渐变。
+
+
+【马摇蹄（三十法）ssf_mayaoti】
+----------------------------------------------------------------------
+(1) 结构化人物 + 色号｜英文长｜配骨架
+    模型：Z-Image Turbo + ControlNet 0.8
+    参数：控制网 0.8 / seed 1001
+    实测：三体位×三写法；马摇蹄 A 可用，强骨 A 失败
+    提示词：
+Minimalist flat lineless smooth-gradient vector art illustration on a pure solid white background (#FFFFFF), horizontal 4:3 composition with generous white margins, strictly matching the clean silhouette aesthetic of the reference illustrations. Side-profile abstract modern-dance duet of exactly two human silhouettes formed by smooth solid continuous color-gradient vector shapes—zero internal detail lines, zero black outlines, zero facial features, no floor line, no bed or furniture, no shadows, no text or watermarks. 1) Left: a long-haired woman silhouette (pale butter-yellow #fff5a4 to warm apricot-gold #f4c887 gradient) lies on her back with hips slightly lifted; one straight leg is raised high and rests over the kneeling man's shoulder, while her other knee is bent up toward her chest and held by her own two hands gripping her shin and ankle, clear separation between the two asymmetrical legs. 2) Right: a short-haired man silhouette (deep indigo-purple #2b224c through plum-brown #6e4c53 to taupe-brown #9a7164 gradient) kneels facing left, one hand resting lightly at her raised ankle on his shoulder, the other near her hip. Both figures complete from head to toe, entirely inside the frame.
+
+(2) 结构化人物 + 色号｜中文中｜配骨架
+    模型：Z-Image Turbo + ControlNet 0.8
+    参数：控制网 0.8 / seed 1001
+    实测：三体位×三写法；马摇蹄 A 可用，强骨 A 失败
+    提示词：
+极简扁平无描边平滑渐变矢量插画，纯白背景 #FFFFFF，横版 4:3，四周大量留白，气质严格对齐参考插画的干净剪影。两个人物完整全身剪影，平滑连续的颜色渐变块：没有内部线条、没有黑色描边、没有五官、没有地面线、没有床和家具、没有阴影、没有文字。1）左边：长发女性剪影，淡黄油色 #fff5a4 到暖杏金色 #f4c887 渐变，仰面躺下，臀部略抬；一条腿伸直高高抬起、搭在跪着的男人肩上，另一条腿屈膝收向胸前，由她自己的两只手抓住小腿和脚踝拉住，两条腿一屈一伸、界限清楚。2）右边：短发男性剪影，深靛紫 #2b224c 经暖梅褐 #6e4c53 到浅褐 #9a7164 渐变，跪地面朝左，一只手虚扶她搭在他肩上的脚踝，另一只手贴在她髋侧。两人从头到脚都在画内。
+
+(3) 精简风格句（无色号）｜英文中｜配骨架
+    模型：Z-Image Turbo + ControlNet 0.8
+    参数：控制网 0.8 / seed 1001
+    实测：三体位×三写法；马摇蹄 A 可用，强骨 A 失败
+    提示词：
+Flat lineless vector silhouettes, pure white background, 4:3, two full bodies head to toe. A long-haired woman in butter-yellow to apricot-gold gradient lies on her back, one straight leg raised over the kneeling mans shoulder, the other knee bent to her chest and held by her own hands. A short-haired man in indigo-purple to plum-brown gradient kneels facing her. No outlines, no internal lines, no faces, no floor, no shadows, no text.
+
+
+【强骨（八益）bayi_qianggu】
+----------------------------------------------------------------------
+(1) 结构化人物 + 色号｜英文长｜配骨架
+    模型：Z-Image Turbo + ControlNet 0.8
+    参数：控制网 0.8 / seed 1002
+    实测：三体位×三写法；马摇蹄 A 可用，强骨 A 失败
+    提示词：
+Minimalist flat lineless smooth-gradient vector art illustration on a pure solid white background (#FFFFFF), horizontal 4:3 composition with generous white margins, strictly matching the clean silhouette aesthetic of the reference illustrations. Side-profile abstract modern-dance duet of exactly two human silhouettes formed by smooth solid continuous color-gradient vector shapes—zero internal detail lines, zero black outlines, zero facial features, no floor line, no bed or furniture, no shadows, no text or watermarks. 1) Left: a long-haired woman silhouette (pale butter-yellow #fff5a4 to warm apricot-gold #f4c887 gradient) lies on her left side facing left, her upper knee drawn up and folded tightly toward her chest while her lower leg extends completely straight behind her, arms folded softly near her chest, the asymmetry of her legs clearly readable. 2) Right foreground: a short-haired man silhouette (deep indigo-purple #2b224c through muted plum-brown #6e4c53 to warm taupe-brown #9a7164 gradient) lies low along her front, torso angled into hers, one forearm resting beside her waist, relaxed and close. Both figures complete from head to toe, entirely inside the frame.
+
+(2) 结构化人物 + 色号｜中文中｜配骨架
+    模型：Z-Image Turbo + ControlNet 0.8
+    参数：控制网 0.8 / seed 1002
+    实测：三体位×三写法；马摇蹄 A 可用，强骨 A 失败
+    提示词：
+极简扁平无描边平滑渐变矢量插画，纯白背景 #FFFFFF，横版 4:3，四周大量留白，气质严格对齐参考插画的干净剪影。两个人物完整全身剪影，平滑连续的颜色渐变块：没有内部线条、没有黑色描边、没有五官、没有地面线、没有床和家具、没有阴影、没有文字。1）左边：长发女性剪影，淡黄油色 #fff5a4 到暖杏金色 #f4c887 渐变，向左侧卧，左膝弯曲紧紧收向胸前，右腿完全伸直向后延伸，双臂松软地收在胸前，两条腿一屈一伸、非对称的轮廓清楚可读。2）右前方：短发男性剪影，深靛紫 #2b224c 经暖梅褐 #6e4c53 到浅褐 #9a7164 渐变，低低地趴伏在她身前，上身躯干贴着她的身体，一条前臂搭在她腰侧，姿态放松贴近。两人从头到脚都在画内。
+
+(3) 精简风格句（无色号）｜英文中｜配骨架
+    模型：Z-Image Turbo + ControlNet 0.8
+    参数：控制网 0.8 / seed 1002
+    实测：三体位×三写法；马摇蹄 A 可用，强骨 A 失败
+    提示词：
+Flat lineless vector silhouettes, pure white background, 4:3, two full bodies head to toe. A long-haired woman in butter-yellow to apricot-gold gradient lies on her side, upper knee folded to her chest, lower leg straight behind her. A short-haired man in indigo-purple to plum-brown gradient lies low along her front. No outlines, no internal lines, no faces, no floor, no shadows, no text.
+
+(4) 自由描述（无固定格式）｜英文长｜配骨架
+    模型：Chroma（纯提示词）
+    参数：步数 30 / CFG 4 / seed 1002
+    实测：Chroma 分词器损坏，未跑成
+    提示词：
+Minimalist flat lineless smooth-gradient vector art illustration on a pure solid white background, horizontal 4:3 composition, clean silhouette poster aesthetic. Side-profile abstract duet of exactly two human silhouettes formed by smooth solid continuous color gradients — zero internal detail lines, zero black outlines, zero facial features, no floor line, no furniture, no shadows, no text. 1) Left: a long-haired woman silhouette in a pale butter-yellow to warm apricot-gold gradient lies on her left side facing left, her upper knee drawn up toward her chest while her lower leg stretches completely straight behind her, arms folded near her chest, the asymmetry of her legs clearly readable. 2) Right: a short-haired man silhouette in a deep indigo-purple through plum-brown to warm taupe-brown gradient lies low along her front, body angled into hers, one forearm beside her waist, relaxed and close. Both bodies complete from head to toe and entirely inside the frame.
+
+(5) 动作分解（短句、无风格块）｜英文中｜配骨架
+    模型：FLUX + ControlNet 0.5（简化提示词）
+    参数：控制网 0.5 / 步数 28 / CFG 3.5 / seed 1002
+    实测：去掉色号后变灰片+重影，失败
+    提示词：
+Flat lineless vector silhouettes, smooth gradient fills on a pure solid white background, two full bodies head to toe, faceless blank heads with no profile, no outlines, no internal lines, no floor, no shadows, no furniture, no text. She lies on her left side facing left. Her upper knee is drawn up so it nearly touches her chest; her lower leg points straight out behind her with the ankle far to the right. Her arms fold across her chest. He lies low along her front, chest against hers, one forearm resting on her hip.
+
+(6) 动作分解（短句、无风格块）｜英文中｜配骨架
+    模型：FLUX（纯提示词·动作分解）
+    参数：步数 28 / CFG 3.5 / seed 1002
+    实测：男方消失、出现描边裸体，失败
+    提示词：
+Flat lineless vector silhouettes, smooth gradient fills on a pure solid white background, two full bodies head to toe, faceless blank heads with no profile, no outlines, no internal lines, no floor, no shadows, no furniture, no text. She lies on her left side facing left. Her upper knee is folded up to her chest. Her lower leg is straight, ankle far right. Her arms fold across her chest. He lies flat against her front, head by her shoulder, one forearm on her hip. Side view.
+

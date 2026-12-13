@@ -77,7 +77,7 @@ npm run build        # 生成 dist/index.html（单文件）
 |---|---|
 | 源代码 | [MIT](LICENSE) |
 | 文本内容、翻译、编辑写作、设计 | [CC BY-SA 4.0](LICENSE-CONTENT) |
-| `assets/img/art/` 的古画 | 公有领域（Wellcome Collection、Wikimedia Commons、《植物名实图考》）；另含 5 幅本项目原创白描（CC BY-SA 4.0）——逐项署名见应用内「素材出处与许可」 |
+| `assets/img/art/` 的古画与药材图 | 公有领域（Wellcome Collection、Wikimedia Commons、《植物名实图考》）；另含 7 幅 AI 辅助木刻风线描（CC BY-SA 4.0）——逐项署名见应用内「素材出处与许可」与 [docs/药材图素材说明.md](docs/药材图素材说明.md) |
 | `src/js/pose-images.js` 的体位剪影 | Jamal 为项目委托绘制 | CC BY-SA 4.0 |
 
 ## 构建方式说明

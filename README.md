@@ -68,7 +68,7 @@ src/
   js/app.js           # data (techniques, herbs, texts) + behavior
   js/pose-images.js   # bundled pose silhouettes (26, CC BY-SA 4.0)
   js/pose-images.local.js  # gitignored — local licensed images override the bundled set
-assets/img/art/       # public-domain classical artwork (WebP)
+assets/img/art/       # classical and AI-assisted artwork (WebP)
 assets/img/poses/     # pose diagram drop-in folder
 build.js              # inlines src/ into dist/index.html
 scripts/extract.js    # one-time migration tool (single-file → src/)
@@ -105,7 +105,7 @@ Priority areas:
 |---|---|
 | Source code (`build.js`, `src/js/`, `src/css/`) | [MIT](LICENSE) |
 | Text content, translations, editorial writing, design | [CC BY-SA 4.0](LICENSE-CONTENT) |
-| Classical artwork in `assets/img/art/` | Public domain (Wellcome Collection, Wikimedia Commons, 《植物名实图考》); plus five original line drawings, CC BY-SA 4.0 — per-item credits inside the app (“素材出处与许可”) |
+| Classical artwork in `assets/img/art/` | Public domain (Wellcome Collection, Wikimedia Commons, 《植物名实图考》); plus seven AI-assisted woodcut-style line drawings, CC BY-SA 4.0 — per-item credits inside the app (“素材出处与许可”) and in [docs/药材图素材说明.md](docs/药材图素材说明.md) |
 | Pose silhouettes in `src/js/pose-images.js` | Original illustrations by Jamal, commissioned for this project | CC BY-SA 4.0 |
 
 ## How this was built
