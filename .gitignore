@@ -4,3 +4,11 @@ src/js/pose-images.local.js
 .agent-temp/
 .DS_Store
 Thumbs.db
+
+# 3D 剪影管线：Blender 二进制、渲染产物和调试脚本都可从 build_scene.py / rig_pose.py 重新生成，不入库
+tools/3d/*.blend
+tools/3d/*.blend1
+tools/3d/.agent-temp*
+tools/3d/.*.py
+tools/3d/__pycache__/
+tools/3d/out/

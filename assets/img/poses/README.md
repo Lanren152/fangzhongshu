@@ -5,6 +5,14 @@ A bundled set of 26 schematic silhouettes ships in `src/js/pose-images.js`
 maps every technique to one of them; some are exact matches, others are reused
 as approximate references.
 
+A second bundled set of 27 procedurally generated silhouettes ships in
+`src/js/pose-images-3d.js` (CC BY-SA 4.0, rendered with Blender 4.5 + MPFB2 on
+the MakeHuman base mesh, whose MPFB assets are CC0; generated 2026-12). Their
+source SVGs live in `assets/img/pose3d/` and are re-inlined by
+`node scripts/build-pose3d.js`. Entries in `POSE_MAP` whose `file` matches a
+`pose3d` id resolve to this set; the 26 Jamal silhouettes remain for the keys
+that still point at them.
+
 ## Local overrides
 
 Put additional or replacement images in `src/js/pose-images.local.js` (gitignored):

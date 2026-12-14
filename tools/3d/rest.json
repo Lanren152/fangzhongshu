@@ -1,0 +1,6 @@
+[
+  {"name":"rest_side","camera":{"auto":true,"margin":0.18},"bodies":[
+    {"mesh":"F","facing":"right","pitch":0,"roll":0,"pelvis_world":[-0.55,0,0.92],"pose":{}},
+    {"mesh":"M","facing":"right","pitch":0,"roll":0,"pelvis_world":[0.55,0,0.92],"pose":{}}
+  ]}
+]
