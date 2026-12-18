@@ -150,7 +150,7 @@
     "name": "fengxiang",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
@@ -307,7 +307,7 @@
     "name": "tushunhao",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
@@ -464,7 +464,7 @@
     "name": "yujielin",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
@@ -611,7 +611,7 @@
     "name": "bayi_anqi",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
@@ -748,7 +748,7 @@
     "name": "bayi_qianggu",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
@@ -885,7 +885,7 @@
     "name": "bayi_tiaomai",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
@@ -1042,7 +1042,7 @@
     "name": "bayi_yiye",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
@@ -1189,7 +1189,7 @@
     "name": "ssf_xuchoumou",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
@@ -1326,7 +1326,7 @@
     "name": "ssf_canchanmian",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
@@ -1399,9 +1399,9 @@
         "pitch": 68,
         "roll": 0,
         "pelvis_world": [
-          -0.20,
+          -0.2,
           0.0,
-          0.40
+          0.4
         ],
         "ground_z": 0.0,
         "pose": {
@@ -1463,7 +1463,7 @@
     "name": "ssf_yantongxin",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
@@ -1600,7 +1600,7 @@
     "name": "ssf_feicuijiao",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
@@ -1737,7 +1737,7 @@
     "name": "ssf_kongfandie",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
@@ -2031,7 +2031,7 @@
     "name": "ssf_yangaisong",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
@@ -2168,7 +2168,7 @@
     "name": "ssf_luanshuangwu",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
@@ -2305,12 +2305,12 @@
     "name": "ssf_fengjiangchu",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
         "mesh": "M",
-        "scale": 0.90,
+        "scale": 0.9,
         "facing": 90,
         "pitch": -92,
         "roll": 0,
@@ -2444,7 +2444,7 @@
     "name": "ssf_yemayue",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
@@ -2581,7 +2581,7 @@
     "name": "ssf_jichengzu",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
@@ -2651,27 +2651,27 @@
       {
         "mesh": "M",
         "facing": -90,
-        "pitch": 46,
+        "pitch": 64,
         "roll": 0,
         "pelvis_world": [
-          0.18,
+          0.12,
           0.0,
-          0.40
+          0.38
         ],
         "ground_z": 0.0,
         "pose": {
           "spine": [
-            12,
+            14,
             0,
             0
           ],
           "neck": [
-            12,
+            8,
             0,
             0
           ],
           "head": [
-            8,
+            6,
             0,
             0
           ],
@@ -2684,16 +2684,16 @@
             8
           ],
           "arm_l": {
-            "flex": 62,
-            "abduct": 20,
+            "flex": 82,
+            "abduct": 16,
             "twist": 14,
-            "elbow": 18
+            "elbow": 30
           },
           "arm_r": {
-            "flex": 22,
+            "flex": 24,
             "abduct": 22,
             "twist": 18,
-            "elbow": 44
+            "elbow": 46
           },
           "leg_l": {
             "flex": 122,
@@ -2718,7 +2718,7 @@
     "name": "ssf_mayaoti",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
@@ -2791,7 +2791,7 @@
         "pitch": 18,
         "roll": 0,
         "pelvis_world": [
-          0.10,
+          0.1,
           0.0,
           0.56
         ],
@@ -2855,7 +2855,7 @@
     "name": "ssf_baihuteng",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
@@ -2925,10 +2925,10 @@
       {
         "mesh": "M",
         "facing": -90,
-        "pitch": 58,
+        "pitch": 64,
         "roll": 0,
         "pelvis_world": [
-          0.20,
+          0.16,
           0.0,
           0.38
         ],
@@ -2958,16 +2958,16 @@
             8
           ],
           "arm_l": {
-            "flex": 46,
-            "abduct": 22,
+            "flex": 76,
+            "abduct": 18,
             "twist": 16,
-            "elbow": 26
+            "elbow": 38
           },
           "arm_r": {
-            "flex": 42,
-            "abduct": 22,
+            "flex": 72,
+            "abduct": 18,
             "twist": 16,
-            "elbow": 30
+            "elbow": 42
           },
           "leg_l": {
             "flex": 134,
@@ -2992,7 +2992,7 @@
     "name": "ssf_xuanchanfu",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
@@ -3129,7 +3129,7 @@
     "name": "ssf_danxuefengyou",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
@@ -3276,7 +3276,7 @@
     "name": "ssf_xuanmingpengzhu",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
@@ -3287,7 +3287,7 @@
         "pelvis_world": [
           -0.14,
           0.0,
-          0.20
+          0.2
         ],
         "ground_z": 0.0,
         "pose": {
@@ -3413,7 +3413,7 @@
     "name": "ssf_sanqiugou",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
@@ -3550,7 +3550,7 @@
     "name": "stretch-pos",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
@@ -3687,7 +3687,7 @@
     "name": "highwaist-pos",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
@@ -3698,7 +3698,7 @@
         "pelvis_world": [
           -0.12,
           0.0,
-          0.40
+          0.4
         ],
         "ground_z": 0.0,
         "pose": {
@@ -3824,7 +3824,7 @@
     "name": "reverse-pos",
     "camera": {
       "auto": true,
-      "margin": 0.10
+      "margin": 0.1
     },
     "bodies": [
       {
@@ -3950,6 +3950,1650 @@
             "abduct": 18,
             "twist": 6,
             "knee": 12,
+            "ankle": 50
+          },
+          "hands": "cupped"
+        }
+      }
+    ]
+  },
+  {
+    "name": "rear-pos",
+    "camera": {
+      "auto": true,
+      "margin": 0.1
+    },
+    "bodies": [
+      {
+        "mesh": "F",
+        "facing": 90,
+        "pitch": 90,
+        "roll": 0,
+        "pelvis_world": [
+          0.02,
+          0.0,
+          0.13
+        ],
+        "ground_z": 0.0,
+        "pose": {
+          "spine": [
+            -2,
+            0,
+            0
+          ],
+          "neck": [
+            -8,
+            0,
+            0
+          ],
+          "head": [
+            -6,
+            0,
+            0
+          ],
+          "clavicle_l": [
+            0,
+            4
+          ],
+          "clavicle_r": [
+            0,
+            4
+          ],
+          "arm_l": {
+            "flex": 134,
+            "abduct": 18,
+            "twist": 12,
+            "elbow": 56
+          },
+          "arm_r": {
+            "flex": 126,
+            "abduct": 18,
+            "twist": 12,
+            "elbow": 60
+          },
+          "leg_l": {
+            "flex": 4,
+            "abduct": 10,
+            "twist": 4,
+            "knee": 6,
+            "ankle": 50
+          },
+          "leg_r": {
+            "flex": 0,
+            "abduct": 10,
+            "twist": 4,
+            "knee": 2,
+            "ankle": 48
+          },
+          "hands": "cupped"
+        }
+      },
+      {
+        "mesh": "M",
+        "facing": 90,
+        "pitch": 85,
+        "roll": 0,
+        "pelvis_world": [
+          -0.2,
+          0.0,
+          0.42
+        ],
+        "ground_z": null,
+        "pose": {
+          "spine": [
+            -2,
+            0,
+            0
+          ],
+          "neck": [
+            -10,
+            0,
+            0
+          ],
+          "head": [
+            -8,
+            0,
+            0
+          ],
+          "clavicle_l": [
+            0,
+            6
+          ],
+          "clavicle_r": [
+            0,
+            6
+          ],
+          "arm_l": {
+            "flex": 112,
+            "abduct": 22,
+            "twist": 14,
+            "elbow": 86
+          },
+          "arm_r": {
+            "flex": 106,
+            "abduct": 22,
+            "twist": 14,
+            "elbow": 90
+          },
+          "leg_l": {
+            "flex": 8,
+            "abduct": 14,
+            "twist": 4,
+            "knee": 10,
+            "ankle": 52
+          },
+          "leg_r": {
+            "flex": 4,
+            "abduct": 14,
+            "twist": 4,
+            "knee": 6,
+            "ankle": 50
+          },
+          "hands": "cupped"
+        }
+      }
+    ]
+  },
+  {
+    "name": "bayi_licang",
+    "camera": {
+      "auto": true,
+      "margin": 0.1
+    },
+    "bodies": [
+      {
+        "mesh": "F",
+        "facing": 90,
+        "pitch": 88,
+        "roll": 0,
+        "pelvis_world": [
+          0.02,
+          -0.06,
+          0.22
+        ],
+        "ground_z": null,
+        "pose": {
+          "spine": [
+            10,
+            0,
+            0
+          ],
+          "neck": [
+            12,
+            0,
+            0
+          ],
+          "head": [
+            8,
+            0,
+            0
+          ],
+          "clavicle_l": [
+            0,
+            4
+          ],
+          "clavicle_r": [
+            0,
+            4
+          ],
+          "arm_l": {
+            "flex": 54,
+            "abduct": 14,
+            "twist": 16,
+            "elbow": 116
+          },
+          "arm_r": {
+            "flex": 46,
+            "abduct": 14,
+            "twist": 14,
+            "elbow": 112
+          },
+          "leg_l": {
+            "flex": 96,
+            "abduct": 12,
+            "twist": 6,
+            "knee": 108,
+            "ankle": 46
+          },
+          "leg_r": {
+            "flex": 82,
+            "abduct": 10,
+            "twist": 6,
+            "knee": 98,
+            "ankle": 44
+          },
+          "hands": "cupped"
+        }
+      },
+      {
+        "mesh": "M",
+        "facing": 90,
+        "pitch": 84,
+        "roll": 0,
+        "pelvis_world": [
+          -0.24,
+          0.08,
+          0.46
+        ],
+        "ground_z": null,
+        "pose": {
+          "spine": [
+            8,
+            0,
+            0
+          ],
+          "neck": [
+            -12,
+            0,
+            0
+          ],
+          "head": [
+            -8,
+            0,
+            0
+          ],
+          "clavicle_l": [
+            0,
+            4
+          ],
+          "clavicle_r": [
+            0,
+            4
+          ],
+          "arm_l": {
+            "flex": 34,
+            "abduct": 16,
+            "twist": 18,
+            "elbow": 108
+          },
+          "arm_r": {
+            "flex": 26,
+            "abduct": 14,
+            "twist": 16,
+            "elbow": 104
+          },
+          "leg_l": {
+            "flex": 84,
+            "abduct": 12,
+            "twist": 6,
+            "knee": 98,
+            "ankle": 48
+          },
+          "leg_r": {
+            "flex": 72,
+            "abduct": 10,
+            "twist": 6,
+            "knee": 88,
+            "ankle": 46
+          },
+          "hands": "cupped"
+        }
+      }
+    ]
+  },
+  {
+    "name": "ssf_yuanyanghe",
+    "camera": {
+      "auto": true,
+      "margin": 0.1
+    },
+    "bodies": [
+      {
+        "mesh": "F",
+        "facing": 90,
+        "pitch": 88,
+        "roll": 0,
+        "pelvis_world": [
+          0.08,
+          -0.06,
+          0.18
+        ],
+        "ground_z": 0.0,
+        "pose": {
+          "spine": [
+            6,
+            0,
+            0
+          ],
+          "neck": [
+            10,
+            0,
+            0
+          ],
+          "head": [
+            6,
+            0,
+            0
+          ],
+          "clavicle_l": [
+            0,
+            4
+          ],
+          "clavicle_r": [
+            0,
+            4
+          ],
+          "arm_l": {
+            "flex": 56,
+            "abduct": 16,
+            "twist": 14,
+            "elbow": 112
+          },
+          "arm_r": {
+            "flex": 48,
+            "abduct": 16,
+            "twist": 14,
+            "elbow": 108
+          },
+          "leg_l": {
+            "flex": -28,
+            "abduct": 24,
+            "twist": 10,
+            "knee": 32,
+            "ankle": 48
+          },
+          "leg_r": {
+            "flex": 8,
+            "abduct": 10,
+            "twist": 6,
+            "knee": 16,
+            "ankle": 48
+          },
+          "hands": "cupped"
+        }
+      },
+      {
+        "mesh": "M",
+        "facing": 90,
+        "pitch": 28,
+        "roll": 0,
+        "pelvis_world": [
+          -0.14,
+          0.06,
+          0.54
+        ],
+        "ground_z": 0.0,
+        "pose": {
+          "spine": [
+            10,
+            0,
+            0
+          ],
+          "neck": [
+            14,
+            0,
+            0
+          ],
+          "head": [
+            10,
+            0,
+            0
+          ],
+          "clavicle_l": [
+            0,
+            6
+          ],
+          "clavicle_r": [
+            0,
+            6
+          ],
+          "arm_l": {
+            "flex": 46,
+            "abduct": 18,
+            "twist": 14,
+            "elbow": 38
+          },
+          "arm_r": {
+            "flex": 34,
+            "abduct": 18,
+            "twist": 14,
+            "elbow": 46
+          },
+          "leg_l": {
+            "flex": 50,
+            "abduct": 22,
+            "twist": 6,
+            "knee": 116,
+            "ankle": 42
+          },
+          "leg_r": {
+            "flex": 18,
+            "abduct": 14,
+            "twist": 4,
+            "knee": 96,
+            "ankle": 58
+          },
+          "hands": "cupped"
+        }
+      }
+    ]
+  },
+  {
+    "name": "rear-side-pos",
+    "camera": {
+      "auto": true,
+      "margin": 0.1
+    },
+    "bodies": [
+      {
+        "mesh": "F",
+        "facing": -90,
+        "pitch": 88,
+        "roll": 0,
+        "pelvis_world": [
+          0.06,
+          -0.06,
+          0.22
+        ],
+        "ground_z": null,
+        "pose": {
+          "spine": [
+            6,
+            0,
+            0
+          ],
+          "neck": [
+            10,
+            0,
+            0
+          ],
+          "head": [
+            6,
+            0,
+            0
+          ],
+          "clavicle_l": [
+            0,
+            4
+          ],
+          "clavicle_r": [
+            0,
+            4
+          ],
+          "arm_l": {
+            "flex": 46,
+            "abduct": 14,
+            "twist": 14,
+            "elbow": 104
+          },
+          "arm_r": {
+            "flex": 38,
+            "abduct": 14,
+            "twist": 14,
+            "elbow": 100
+          },
+          "leg_l": {
+            "flex": 54,
+            "abduct": 12,
+            "twist": 6,
+            "knee": 66,
+            "ankle": 46
+          },
+          "leg_r": {
+            "flex": 42,
+            "abduct": 10,
+            "twist": 6,
+            "knee": 54,
+            "ankle": 46
+          },
+          "hands": "cupped"
+        }
+      },
+      {
+        "mesh": "M",
+        "facing": -90,
+        "pitch": 72,
+        "roll": 0,
+        "pelvis_world": [
+          -0.08,
+          0.08,
+          0.42
+        ],
+        "ground_z": null,
+        "pose": {
+          "spine": [
+            -6,
+            0,
+            0
+          ],
+          "neck": [
+            16,
+            0,
+            0
+          ],
+          "head": [
+            12,
+            0,
+            0
+          ],
+          "clavicle_l": [
+            0,
+            4
+          ],
+          "clavicle_r": [
+            0,
+            4
+          ],
+          "arm_l": {
+            "flex": 22,
+            "abduct": 16,
+            "twist": 16,
+            "elbow": 108
+          },
+          "arm_r": {
+            "flex": 16,
+            "abduct": 16,
+            "twist": 16,
+            "elbow": 112
+          },
+          "leg_l": {
+            "flex": 48,
+            "abduct": 12,
+            "twist": 6,
+            "knee": 62,
+            "ankle": 48
+          },
+          "leg_r": {
+            "flex": 18,
+            "abduct": 10,
+            "twist": 4,
+            "knee": 26,
+            "ankle": 48
+          },
+          "hands": "cupped"
+        }
+      }
+    ]
+  },
+  {
+    "name": "bayi_gujing",
+    "camera": {
+      "auto": true,
+      "margin": 0.1
+    },
+    "bodies": [
+      {
+        "mesh": "F",
+        "facing": 90,
+        "pitch": -86,
+        "roll": 0,
+        "pelvis_world": [
+          -0.04,
+          -0.05,
+          0.18
+        ],
+        "ground_z": null,
+        "pose": {
+          "spine": [
+            6,
+            0,
+            0
+          ],
+          "neck": [
+            10,
+            0,
+            0
+          ],
+          "head": [
+            6,
+            0,
+            0
+          ],
+          "clavicle_l": [
+            0,
+            4
+          ],
+          "clavicle_r": [
+            0,
+            4
+          ],
+          "arm_l": {
+            "flex": 14,
+            "abduct": 18,
+            "twist": 14,
+            "elbow": 28
+          },
+          "arm_r": {
+            "flex": 10,
+            "abduct": 18,
+            "twist": 14,
+            "elbow": 30
+          },
+          "leg_l": {
+            "flex": 62,
+            "abduct": 16,
+            "twist": 8,
+            "knee": 76,
+            "ankle": 46
+          },
+          "leg_r": {
+            "flex": 6,
+            "abduct": 8,
+            "twist": 4,
+            "knee": 10,
+            "ankle": 48
+          },
+          "hands": "cupped"
+        }
+      },
+      {
+        "mesh": "M",
+        "facing": -90,
+        "pitch": 84,
+        "roll": 0,
+        "pelvis_world": [
+          0.04,
+          0.06,
+          0.48
+        ],
+        "ground_z": null,
+        "pose": {
+          "spine": [
+            -4,
+            0,
+            0
+          ],
+          "neck": [
+            10,
+            0,
+            0
+          ],
+          "head": [
+            8,
+            0,
+            0
+          ],
+          "clavicle_l": [
+            0,
+            4
+          ],
+          "clavicle_r": [
+            0,
+            4
+          ],
+          "arm_l": {
+            "flex": 56,
+            "abduct": 18,
+            "twist": 14,
+            "elbow": 106
+          },
+          "arm_r": {
+            "flex": 48,
+            "abduct": 18,
+            "twist": 14,
+            "elbow": 110
+          },
+          "leg_l": {
+            "flex": 24,
+            "abduct": 12,
+            "twist": 6,
+            "knee": 34,
+            "ankle": 50
+          },
+          "leg_r": {
+            "flex": 8,
+            "abduct": 10,
+            "twist": 4,
+            "knee": 12,
+            "ankle": 48
+          },
+          "hands": "cupped"
+        }
+      }
+    ]
+  },
+  {
+    "name": "ssf_shanyangduishu",
+    "camera": {
+      "auto": true,
+      "margin": 0.1
+    },
+    "bodies": [
+      {
+        "mesh": "M",
+        "facing": 90,
+        "pitch": 12,
+        "roll": 0,
+        "pelvis_world": [
+          -0.12,
+          0.0,
+          0.32
+        ],
+        "ground_z": 0.0,
+        "pose": {
+          "spine": [
+            10,
+            0,
+            0
+          ],
+          "neck": [
+            10,
+            0,
+            0
+          ],
+          "head": [
+            8,
+            0,
+            0
+          ],
+          "clavicle_l": [
+            0,
+            6
+          ],
+          "clavicle_r": [
+            0,
+            6
+          ],
+          "arm_l": {
+            "flex": 32,
+            "abduct": 18,
+            "twist": 14,
+            "elbow": 56
+          },
+          "arm_r": {
+            "flex": 26,
+            "abduct": 18,
+            "twist": 14,
+            "elbow": 60
+          },
+          "leg_l": {
+            "flex": 118,
+            "abduct": 24,
+            "twist": 12,
+            "knee": 132,
+            "ankle": -14
+          },
+          "leg_r": {
+            "flex": 110,
+            "abduct": 24,
+            "twist": 12,
+            "knee": 126,
+            "ankle": -12
+          },
+          "hands": "cupped"
+        }
+      },
+      {
+        "mesh": "F",
+        "facing": 90,
+        "pitch": 42,
+        "roll": 0,
+        "pelvis_world": [
+          0.1,
+          0.0,
+          0.54
+        ],
+        "ground_z": 0.0,
+        "pose": {
+          "spine": [
+            14,
+            0,
+            0
+          ],
+          "neck": [
+            18,
+            0,
+            0
+          ],
+          "head": [
+            16,
+            0,
+            0
+          ],
+          "clavicle_l": [
+            0,
+            4
+          ],
+          "clavicle_r": [
+            0,
+            4
+          ],
+          "arm_l": {
+            "flex": 42,
+            "abduct": 18,
+            "twist": 12,
+            "elbow": 24
+          },
+          "arm_r": {
+            "flex": 36,
+            "abduct": 18,
+            "twist": 12,
+            "elbow": 28
+          },
+          "leg_l": {
+            "flex": 86,
+            "abduct": 28,
+            "twist": 10,
+            "knee": 116,
+            "ankle": 48
+          },
+          "leg_r": {
+            "flex": 78,
+            "abduct": 28,
+            "twist": 10,
+            "knee": 110,
+            "ankle": 46
+          },
+          "hands": "cupped"
+        }
+      }
+    ]
+  },
+  {
+    "name": "rear-sit-pos",
+    "camera": {
+      "auto": true,
+      "margin": 0.1
+    },
+    "bodies": [
+      {
+        "mesh": "M",
+        "facing": 90,
+        "pitch": -14,
+        "roll": 0,
+        "pelvis_world": [
+          -0.16,
+          0.0,
+          0.18
+        ],
+        "ground_z": 0.0,
+        "pose": {
+          "spine": [
+            2,
+            0,
+            0
+          ],
+          "neck": [
+            12,
+            0,
+            0
+          ],
+          "head": [
+            8,
+            0,
+            0
+          ],
+          "clavicle_l": [
+            0,
+            6
+          ],
+          "clavicle_r": [
+            0,
+            6
+          ],
+          "arm_l": {
+            "flex": 20,
+            "abduct": 22,
+            "twist": 18,
+            "elbow": 86
+          },
+          "arm_r": {
+            "flex": 14,
+            "abduct": 22,
+            "twist": 18,
+            "elbow": 90
+          },
+          "leg_l": {
+            "flex": 78,
+            "abduct": 32,
+            "twist": 14,
+            "knee": 82,
+            "ankle": -8
+          },
+          "leg_r": {
+            "flex": 72,
+            "abduct": 32,
+            "twist": 14,
+            "knee": 78,
+            "ankle": -8
+          },
+          "hands": "cupped"
+        }
+      },
+      {
+        "mesh": "F",
+        "facing": 90,
+        "pitch": 6,
+        "roll": 0,
+        "pelvis_world": [
+          0.16,
+          0.0,
+          0.26
+        ],
+        "ground_z": 0.0,
+        "pose": {
+          "spine": [
+            -4,
+            0,
+            0
+          ],
+          "neck": [
+            4,
+            0,
+            0
+          ],
+          "head": [
+            4,
+            0,
+            0
+          ],
+          "clavicle_l": [
+            0,
+            4
+          ],
+          "clavicle_r": [
+            0,
+            4
+          ],
+          "arm_l": {
+            "flex": 14,
+            "abduct": 16,
+            "twist": 12,
+            "elbow": 44
+          },
+          "arm_r": {
+            "flex": 10,
+            "abduct": 16,
+            "twist": 12,
+            "elbow": 48
+          },
+          "leg_l": {
+            "flex": 96,
+            "abduct": 30,
+            "twist": 12,
+            "knee": 86,
+            "ankle": -8
+          },
+          "leg_r": {
+            "flex": 88,
+            "abduct": 30,
+            "twist": 12,
+            "knee": 82,
+            "ankle": -8
+          },
+          "hands": "cupped"
+        }
+      }
+    ]
+  },
+  {
+    "name": "chanfu",
+    "camera": {
+      "auto": true,
+      "margin": 0.1
+    },
+    "bodies": [
+      {
+        "mesh": "F",
+        "facing": -90,
+        "pitch": 90,
+        "roll": 0,
+        "pelvis_world": [
+          -0.02,
+          0.0,
+          0.13
+        ],
+        "ground_z": 0.0,
+        "pose": {
+          "spine": [
+            -2,
+            0,
+            0
+          ],
+          "neck": [
+            -8,
+            0,
+            0
+          ],
+          "head": [
+            -6,
+            0,
+            0
+          ],
+          "clavicle_l": [
+            0,
+            4
+          ],
+          "clavicle_r": [
+            0,
+            4
+          ],
+          "arm_l": {
+            "flex": 134,
+            "abduct": 18,
+            "twist": 12,
+            "elbow": 64
+          },
+          "arm_r": {
+            "flex": 126,
+            "abduct": 18,
+            "twist": 12,
+            "elbow": 68
+          },
+          "leg_l": {
+            "flex": 4,
+            "abduct": 10,
+            "twist": 4,
+            "knee": 6,
+            "ankle": 50
+          },
+          "leg_r": {
+            "flex": 0,
+            "abduct": 10,
+            "twist": 4,
+            "knee": 2,
+            "ankle": 48
+          },
+          "hands": "cupped"
+        }
+      },
+      {
+        "mesh": "M",
+        "facing": -90,
+        "pitch": 82,
+        "roll": 0,
+        "pelvis_world": [
+          0.18,
+          0.0,
+          0.36
+        ],
+        "ground_z": null,
+        "pose": {
+          "spine": [
+            -10,
+            0,
+            0
+          ],
+          "neck": [
+            2,
+            0,
+            0
+          ],
+          "head": [
+            4,
+            0,
+            0
+          ],
+          "clavicle_l": [
+            0,
+            6
+          ],
+          "clavicle_r": [
+            0,
+            6
+          ],
+          "arm_l": {
+            "flex": 72,
+            "abduct": 22,
+            "twist": 14,
+            "elbow": 96
+          },
+          "arm_r": {
+            "flex": 66,
+            "abduct": 22,
+            "twist": 14,
+            "elbow": 100
+          },
+          "leg_l": {
+            "flex": 2,
+            "abduct": 14,
+            "twist": 4,
+            "knee": 4,
+            "ankle": 48
+          },
+          "leg_r": {
+            "flex": 0,
+            "abduct": 14,
+            "twist": 4,
+            "knee": 2,
+            "ankle": 46
+          },
+          "hands": "cupped"
+        }
+      }
+    ]
+  },
+  {
+    "name": "ssf_yubimu",
+    "camera": {
+      "auto": true,
+      "margin": 0.1
+    },
+    "bodies": [
+      {
+        "mesh": "F",
+        "facing": -90,
+        "pitch": -86,
+        "roll": 0,
+        "pelvis_world": [
+          0.04,
+          -0.05,
+          0.18
+        ],
+        "ground_z": null,
+        "pose": {
+          "spine": [
+            6,
+            0,
+            0
+          ],
+          "neck": [
+            10,
+            0,
+            0
+          ],
+          "head": [
+            6,
+            0,
+            0
+          ],
+          "clavicle_l": [
+            0,
+            4
+          ],
+          "clavicle_r": [
+            0,
+            4
+          ],
+          "arm_l": {
+            "flex": 14,
+            "abduct": 18,
+            "twist": 14,
+            "elbow": 28
+          },
+          "arm_r": {
+            "flex": 10,
+            "abduct": 18,
+            "twist": 14,
+            "elbow": 30
+          },
+          "leg_l": {
+            "flex": 92,
+            "abduct": 18,
+            "twist": 8,
+            "knee": 26,
+            "ankle": 50
+          },
+          "leg_r": {
+            "flex": 6,
+            "abduct": 8,
+            "twist": 4,
+            "knee": 10,
+            "ankle": 48
+          },
+          "hands": "cupped"
+        }
+      },
+      {
+        "mesh": "M",
+        "facing": 90,
+        "pitch": 84,
+        "roll": 0,
+        "pelvis_world": [
+          -0.06,
+          0.06,
+          0.46
+        ],
+        "ground_z": null,
+        "pose": {
+          "spine": [
+            -4,
+            0,
+            0
+          ],
+          "neck": [
+            12,
+            0,
+            0
+          ],
+          "head": [
+            8,
+            0,
+            0
+          ],
+          "clavicle_l": [
+            0,
+            4
+          ],
+          "clavicle_r": [
+            0,
+            4
+          ],
+          "arm_l": {
+            "flex": 50,
+            "abduct": 18,
+            "twist": 14,
+            "elbow": 102
+          },
+          "arm_r": {
+            "flex": 54,
+            "abduct": 18,
+            "twist": 14,
+            "elbow": 104
+          },
+          "leg_l": {
+            "flex": 22,
+            "abduct": 12,
+            "twist": 6,
+            "knee": 30,
+            "ankle": 50
+          },
+          "leg_r": {
+            "flex": 6,
+            "abduct": 10,
+            "twist": 4,
+            "knee": 10,
+            "ankle": 48
+          },
+          "hands": "cupped"
+        }
+      }
+    ]
+  },
+  {
+    "name": "front-side-pos",
+    "camera": {
+      "auto": true,
+      "margin": 0.1
+    },
+    "bodies": [
+      {
+        "mesh": "F",
+        "facing": -90,
+        "pitch": -88,
+        "roll": 0,
+        "pelvis_world": [
+          0.06,
+          -0.05,
+          0.16
+        ],
+        "ground_z": null,
+        "pose": {
+          "spine": [
+            8,
+            0,
+            0
+          ],
+          "neck": [
+            12,
+            0,
+            0
+          ],
+          "head": [
+            8,
+            0,
+            0
+          ],
+          "clavicle_l": [
+            0,
+            4
+          ],
+          "clavicle_r": [
+            0,
+            4
+          ],
+          "arm_l": {
+            "flex": 12,
+            "abduct": 18,
+            "twist": 12,
+            "elbow": 22
+          },
+          "arm_r": {
+            "flex": 8,
+            "abduct": 18,
+            "twist": 12,
+            "elbow": 24
+          },
+          "leg_l": {
+            "flex": 52,
+            "abduct": 22,
+            "twist": 8,
+            "knee": 78,
+            "ankle": 44
+          },
+          "leg_r": {
+            "flex": 4,
+            "abduct": 8,
+            "twist": 4,
+            "knee": 8,
+            "ankle": 48
+          },
+          "hands": "cupped"
+        }
+      },
+      {
+        "mesh": "M",
+        "facing": 90,
+        "pitch": 74,
+        "roll": 0,
+        "pelvis_world": [
+          -0.08,
+          0.06,
+          0.44
+        ],
+        "ground_z": null,
+        "pose": {
+          "spine": [
+            -6,
+            0,
+            0
+          ],
+          "neck": [
+            12,
+            0,
+            0
+          ],
+          "head": [
+            8,
+            0,
+            0
+          ],
+          "clavicle_l": [
+            0,
+            6
+          ],
+          "clavicle_r": [
+            0,
+            6
+          ],
+          "arm_l": {
+            "flex": 54,
+            "abduct": 18,
+            "twist": 14,
+            "elbow": 106
+          },
+          "arm_r": {
+            "flex": 46,
+            "abduct": 18,
+            "twist": 14,
+            "elbow": 108
+          },
+          "leg_l": {
+            "flex": 46,
+            "abduct": 14,
+            "twist": 6,
+            "knee": 62,
+            "ankle": 48
+          },
+          "leg_r": {
+            "flex": 14,
+            "abduct": 12,
+            "twist": 4,
+            "knee": 20,
+            "ankle": 48
+          },
+          "hands": "cupped"
+        }
+      }
+    ]
+  },
+  {
+    "name": "longfan",
+    "camera": {
+      "auto": true,
+      "margin": 0.1
+    },
+    "bodies": [
+      {
+        "mesh": "F",
+        "facing": 90,
+        "pitch": -90,
+        "roll": 0,
+        "pelvis_world": [
+          -0.08,
+          0.0,
+          0.14
+        ],
+        "ground_z": 0.0,
+        "pose": {
+          "spine": [
+            4,
+            0,
+            0
+          ],
+          "neck": [
+            12,
+            0,
+            0
+          ],
+          "head": [
+            8,
+            0,
+            0
+          ],
+          "clavicle_l": [
+            0,
+            4
+          ],
+          "clavicle_r": [
+            0,
+            4
+          ],
+          "arm_l": {
+            "flex": 10,
+            "abduct": 18,
+            "twist": 10,
+            "elbow": 16
+          },
+          "arm_r": {
+            "flex": 6,
+            "abduct": 18,
+            "twist": 10,
+            "elbow": 18
+          },
+          "leg_l": {
+            "flex": 48,
+            "abduct": 22,
+            "twist": 8,
+            "knee": 68,
+            "ankle": 44
+          },
+          "leg_r": {
+            "flex": 36,
+            "abduct": 20,
+            "twist": 8,
+            "knee": 58,
+            "ankle": 42
+          },
+          "hands": "cupped"
+        }
+      },
+      {
+        "mesh": "M",
+        "facing": -90,
+        "pitch": 56,
+        "roll": 0,
+        "pelvis_world": [
+          0.06,
+          0.0,
+          0.42
+        ],
+        "ground_z": 0.0,
+        "pose": {
+          "spine": [
+            -8,
+            0,
+            0
+          ],
+          "neck": [
+            12,
+            0,
+            0
+          ],
+          "head": [
+            10,
+            0,
+            0
+          ],
+          "clavicle_l": [
+            0,
+            6
+          ],
+          "clavicle_r": [
+            0,
+            6
+          ],
+          "arm_l": {
+            "flex": 60,
+            "abduct": 20,
+            "twist": 12,
+            "elbow": 10
+          },
+          "arm_r": {
+            "flex": 54,
+            "abduct": 20,
+            "twist": 12,
+            "elbow": 14
+          },
+          "leg_l": {
+            "flex": 56,
+            "abduct": 16,
+            "twist": 4,
+            "knee": 116,
+            "ankle": 58
+          },
+          "leg_r": {
+            "flex": 48,
+            "abduct": 16,
+            "twist": 4,
+            "knee": 108,
+            "ankle": 56
+          },
+          "hands": "cupped"
+        }
+      }
+    ]
+  },
+  {
+    "name": "normal-pos",
+    "camera": {
+      "auto": true,
+      "margin": 0.1
+    },
+    "bodies": [
+      {
+        "mesh": "F",
+        "facing": -90,
+        "pitch": -90,
+        "roll": 0,
+        "pelvis_world": [
+          0.08,
+          0.0,
+          0.14
+        ],
+        "ground_z": 0.0,
+        "pose": {
+          "spine": [
+            4,
+            0,
+            0
+          ],
+          "neck": [
+            12,
+            0,
+            0
+          ],
+          "head": [
+            8,
+            0,
+            0
+          ],
+          "clavicle_l": [
+            0,
+            4
+          ],
+          "clavicle_r": [
+            0,
+            4
+          ],
+          "arm_l": {
+            "flex": 14,
+            "abduct": 20,
+            "twist": 12,
+            "elbow": 22
+          },
+          "arm_r": {
+            "flex": 10,
+            "abduct": 20,
+            "twist": 12,
+            "elbow": 24
+          },
+          "leg_l": {
+            "flex": 56,
+            "abduct": 22,
+            "twist": 8,
+            "knee": 72,
+            "ankle": 44
+          },
+          "leg_r": {
+            "flex": 44,
+            "abduct": 20,
+            "twist": 8,
+            "knee": 64,
+            "ankle": 42
+          },
+          "hands": "cupped"
+        }
+      },
+      {
+        "mesh": "M",
+        "facing": 90,
+        "pitch": 78,
+        "roll": 0,
+        "pelvis_world": [
+          -0.06,
+          0.0,
+          0.29
+        ],
+        "ground_z": null,
+        "pose": {
+          "spine": [
+            -8,
+            0,
+            0
+          ],
+          "neck": [
+            10,
+            0,
+            0
+          ],
+          "head": [
+            8,
+            0,
+            0
+          ],
+          "clavicle_l": [
+            0,
+            6
+          ],
+          "clavicle_r": [
+            0,
+            6
+          ],
+          "arm_l": {
+            "flex": 66,
+            "abduct": 22,
+            "twist": 14,
+            "elbow": 98
+          },
+          "arm_r": {
+            "flex": 60,
+            "abduct": 22,
+            "twist": 14,
+            "elbow": 102
+          },
+          "leg_l": {
+            "flex": 12,
+            "abduct": 16,
+            "twist": 4,
+            "knee": 20,
+            "ankle": 52
+          },
+          "leg_r": {
+            "flex": 8,
+            "abduct": 16,
+            "twist": 4,
+            "knee": 14,
             "ankle": 50
           },
           "hands": "cupped"
